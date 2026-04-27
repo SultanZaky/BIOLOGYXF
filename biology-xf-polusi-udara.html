@@ -1,0 +1,2267 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BIOLOGY X-F | KELOMPOK DRACIN | Polusi Udara</title>
+<link href="https://fonts.googleapis.com/css2?family=Noto+Serif+SC:wght@400;600;700&family=Ma+Shan+Zheng&family=Montserrat:wght@400;600;700;800&family=Noto+Sans:ital,wght@0,400;0,600;1,400&display=swap" rel="stylesheet">
+<style>
+:root {
+  --red: #C0392B;
+  --red-dark: #922B21;
+  --red-deep: #641E16;
+  --red-light: #E74C3C;
+  --gold: #D4AF37;
+  --gold-light: #F1C40F;
+  --gold-pale: #FAD7A0;
+  --cream: #FFF8E7;
+  --ink: #1A0A00;
+  --paper: #FDF6E3;
+  --black: #0D0000;
+}
+
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  font-family: 'Noto Sans', sans-serif;
+  background: var(--black);
+  color: var(--cream);
+  overflow-x: hidden;
+  line-height: 1.7;
+}
+
+/* ===== DECORATIVE SVG PATTERNS ===== */
+.cloud-divider {
+  width: 100%;
+  overflow: hidden;
+  line-height: 0;
+  margin: 0;
+}
+
+/* ===== ANIMATIONS ===== */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-18px); }
+}
+@keyframes floatSlow {
+  0%, 100% { transform: translateY(0px) rotate(0deg); }
+  50% { transform: translateY(-12px) rotate(3deg); }
+}
+@keyframes glowPulse {
+  0%, 100% { text-shadow: 0 0 20px rgba(212,175,55,0.6), 0 0 40px rgba(212,175,55,0.3); }
+  50% { text-shadow: 0 0 40px rgba(212,175,55,0.9), 0 0 80px rgba(212,175,55,0.5); }
+}
+@keyframes dragonSwim {
+  0% { transform: translateX(-120%) scaleX(1); }
+  49% { transform: translateX(120%) scaleX(1); }
+  50% { transform: translateX(120%) scaleX(-1); }
+  99% { transform: translateX(-120%) scaleX(-1); }
+  100% { transform: translateX(-120%) scaleX(1); }
+}
+@keyframes lanternSway {
+  0%, 100% { transform: rotate(-5deg); }
+  50% { transform: rotate(5deg); }
+}
+@keyframes particleDrift {
+  0% { transform: translateY(0) translateX(0) scale(1); opacity: 0.7; }
+  100% { transform: translateY(-100vh) translateX(calc(var(--drift) * 1px)) scale(0.3); opacity: 0; }
+}
+@keyframes cloudDrift {
+  0% { transform: translateX(-10%); }
+  100% { transform: translateX(110%); }
+}
+@keyframes fadeUp {
+  from { opacity: 0; transform: translateY(40px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+@keyframes scaleIn {
+  from { opacity: 0; transform: scale(0.8); }
+  to { opacity: 1; transform: scale(1); }
+}
+@keyframes shimmer {
+  0% { background-position: -200% center; }
+  100% { background-position: 200% center; }
+}
+@keyframes borderGlow {
+  0%, 100% { border-color: var(--gold); box-shadow: 0 0 10px rgba(212,175,55,0.3); }
+  50% { border-color: var(--gold-light); box-shadow: 0 0 25px rgba(212,175,55,0.6); }
+}
+@keyframes inkDrop {
+  0% { opacity: 0; transform: scaleY(0); transform-origin: top; }
+  100% { opacity: 1; transform: scaleY(1); }
+}
+@keyframes spin {
+  from { transform: rotate(0deg); }
+  to { transform: rotate(360deg); }
+}
+
+/* ===== SHORT VIDEO BUTTON ===== */
+.short-video-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  background: linear-gradient(135deg, rgba(192,57,43,0.25) 0%, rgba(139,0,0,0.35) 100%);
+  border: 1.5px solid var(--gold);
+  color: var(--gold);
+  padding: 13px 30px;
+  border-radius: 50px;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  margin-bottom: 32px;
+  transition: all 0.3s ease;
+  box-shadow: 0 0 20px rgba(192,57,43,0.25), 0 0 40px rgba(212,175,55,0.1);
+  position: relative;
+  overflow: hidden;
+}
+
+.short-video-btn::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(135deg, rgba(212,175,55,0.15), transparent);
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.short-video-btn:hover {
+  background: linear-gradient(135deg, rgba(192,57,43,0.5) 0%, rgba(139,0,0,0.6) 100%);
+  box-shadow: 0 0 30px rgba(192,57,43,0.5), 0 0 60px rgba(212,175,55,0.2);
+  transform: translateY(-2px) scale(1.02);
+  border-color: var(--gold-light);
+}
+
+.short-video-btn:hover::before { opacity: 1; }
+
+.short-video-icon {
+  width: 28px; height: 28px;
+  background: rgba(212,175,55,0.2);
+  border: 1px solid rgba(212,175,55,0.5);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.65rem;
+  flex-shrink: 0;
+  transition: all 0.3s;
+}
+
+.short-video-btn:hover .short-video-icon {
+  background: rgba(212,175,55,0.35);
+  box-shadow: 0 0 10px rgba(212,175,55,0.4);
+}
+
+/* ===== HERO SECTION ===== */
+#hero {
+  min-height: 100vh;
+  background: radial-gradient(ellipse at top, #8B0000 0%, #4A0000 40%, #1A0000 70%, #000 100%);
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  overflow: hidden;
+  text-align: center;
+  padding: 80px 20px 40px;
+}
+
+.hero-bg-pattern {
+  position: absolute; inset: 0;
+  background-image: 
+    radial-gradient(circle at 20% 50%, rgba(212,175,55,0.05) 0%, transparent 50%),
+    radial-gradient(circle at 80% 20%, rgba(192,57,43,0.2) 0%, transparent 40%);
+  pointer-events: none;
+}
+
+/* Lanterns */
+.lantern-container {
+  position: absolute;
+  top: 0; left: 0; right: 0;
+  display: flex;
+  justify-content: space-around;
+  padding: 0 10px;
+  pointer-events: none;
+  z-index: 2;
+}
+
+.lantern {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  animation: lanternSway 3s ease-in-out infinite;
+}
+
+.lantern:nth-child(2) { animation-delay: -1s; animation-duration: 3.5s; }
+.lantern:nth-child(3) { animation-delay: -2s; animation-duration: 2.8s; }
+
+.lantern-string {
+  width: 1px;
+  height: 40px;
+  background: var(--gold);
+  opacity: 0.7;
+}
+
+.lantern-body {
+  width: 28px;
+  height: 50px;
+  background: radial-gradient(ellipse at 40% 40%, #FF6B35 0%, #C0392B 50%, #8B0000 100%);
+  border-radius: 50% 50% 40% 40%;
+  border: 1.5px solid var(--gold);
+  position: relative;
+  box-shadow: 0 0 20px rgba(255,100,50,0.5), inset 0 0 10px rgba(255,200,100,0.3);
+}
+
+.lantern-body::before {
+  content: '';
+  position: absolute;
+  top: 50%; left: 50%;
+  transform: translate(-50%, -50%);
+  width: 4px; height: 4px;
+  background: #FFD700;
+  border-radius: 50%;
+  box-shadow: 0 0 8px #FFD700;
+}
+
+.lantern-tassel {
+  width: 10px;
+  height: 20px;
+  background: linear-gradient(to bottom, var(--gold), transparent);
+  clip-path: polygon(20% 0%, 80% 0%, 100% 100%, 0% 100%);
+}
+
+/* Floating particles */
+.particles {
+  position: absolute; inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.particle {
+  position: absolute;
+  border-radius: 50%;
+  animation: particleDrift linear infinite;
+}
+
+/* Dragon banner */
+.dragon-banner {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  height: 60px;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.dragon-svg {
+  position: absolute;
+  bottom: 10px;
+  font-size: 2.5rem;
+  animation: dragonSwim 18s linear infinite;
+  white-space: nowrap;
+  opacity: 0.6;
+}
+
+/* Hero text */
+.hero-badge {
+  display: inline-block;
+  background: rgba(212,175,55,0.15);
+  border: 1px solid var(--gold);
+  color: var(--gold);
+  padding: 6px 20px;
+  border-radius: 30px;
+  font-size: 0.75rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.hero-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(2.8rem, 10vw, 5rem);
+  font-weight: 800;
+  color: var(--gold);
+  letter-spacing: 2px;
+  animation: glowPulse 3s ease-in-out infinite, fadeUp 1s ease both;
+  line-height: 1;
+  margin-bottom: 8px;
+}
+
+.hero-sub {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: clamp(1.2rem, 4vw, 2rem);
+  color: var(--gold-pale);
+  letter-spacing: 6px;
+  animation: fadeUp 1s 0.3s ease both;
+  margin-bottom: 16px;
+}
+
+.hero-topic {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.5rem, 5vw, 2.8rem);
+  font-weight: 700;
+  color: #fff;
+  animation: fadeUp 1s 0.6s ease both;
+  margin-bottom: 12px;
+  background: linear-gradient(135deg, #fff 0%, #FFD700 50%, #fff 100%);
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: shimmer 4s linear infinite, fadeUp 1s 0.6s ease both;
+}
+
+.hero-desc {
+  font-size: 0.95rem;
+  color: rgba(255,248,231,0.7);
+  max-width: 500px;
+  margin: 0 auto 32px;
+  animation: fadeUp 1s 0.9s ease both;
+}
+
+.scroll-hint {
+  position: absolute;
+  bottom: 30px;
+  left: 50%;
+  transform: translateX(-50%);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 6px;
+  color: rgba(212,175,55,0.7);
+  font-size: 0.7rem;
+  letter-spacing: 2px;
+  animation: float 2s ease-in-out infinite;
+}
+
+.scroll-hint-arrow {
+  width: 20px; height: 20px;
+  border-right: 2px solid var(--gold);
+  border-bottom: 2px solid var(--gold);
+  transform: rotate(45deg);
+  opacity: 0.7;
+}
+
+/* ===== FLOATING NAV ===== */
+#floating-nav {
+  position: fixed;
+  top: 0; left: 0; right: 0;
+  z-index: 1000;
+  background: rgba(10,0,0,0.92);
+  backdrop-filter: blur(10px);
+  border-bottom: 1px solid rgba(212,175,55,0.3);
+  transform: translateY(-100%);
+  transition: transform 0.3s ease;
+  padding: 0 16px;
+}
+
+#floating-nav.visible { transform: translateY(0); }
+
+.nav-inner {
+  max-width: 900px;
+  margin: 0 auto;
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  padding: 8px 0;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.nav-inner::-webkit-scrollbar { display: none; }
+
+.nav-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-weight: 800;
+  font-size: 0.9rem;
+  color: var(--gold);
+  white-space: nowrap;
+  margin-right: 12px;
+  flex-shrink: 0;
+}
+
+.nav-btn {
+  background: none;
+  border: none;
+  color: rgba(255,248,231,0.7);
+  font-size: 0.7rem;
+  padding: 5px 10px;
+  border-radius: 20px;
+  cursor: pointer;
+  white-space: nowrap;
+  transition: all 0.2s;
+  font-family: 'Montserrat', sans-serif;
+  letter-spacing: 0.5px;
+}
+
+.nav-btn:hover {
+  background: rgba(212,175,55,0.15);
+  color: var(--gold);
+}
+
+/* ===== SECTION WRAPPER ===== */
+.section-wrapper {
+  padding: 60px 20px;
+  max-width: 860px;
+  margin: 0 auto;
+}
+
+/* Chinese ornamental section divider */
+.section-divider {
+  position: relative;
+  text-align: center;
+  margin: 0;
+  padding: 40px 20px;
+  background: linear-gradient(180deg, var(--black) 0%, #1A0000 50%, var(--black) 100%);
+  overflow: hidden;
+}
+
+.cloud-art {
+  position: absolute;
+  opacity: 0.08;
+  pointer-events: none;
+}
+
+/* Section header */
+.section-head {
+  text-align: center;
+  margin-bottom: 40px;
+}
+
+.section-num {
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 5rem;
+  color: rgba(212,175,55,0.1);
+  line-height: 1;
+  margin-bottom: -30px;
+  display: block;
+}
+
+.section-label {
+  display: inline-block;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.65rem;
+  letter-spacing: 4px;
+  text-transform: uppercase;
+  color: var(--gold);
+  background: rgba(212,175,55,0.1);
+  border: 1px solid rgba(212,175,55,0.3);
+  padding: 4px 16px;
+  border-radius: 20px;
+  margin-bottom: 12px;
+}
+
+.section-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: clamp(1.4rem, 5vw, 2.2rem);
+  font-weight: 700;
+  color: #fff;
+  line-height: 1.2;
+}
+
+.gold-line {
+  width: 60px;
+  height: 3px;
+  background: linear-gradient(90deg, transparent, var(--gold), transparent);
+  margin: 16px auto;
+}
+
+/* Content cards */
+.content-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(212,175,55,0.2);
+  border-radius: 12px;
+  padding: 24px;
+  margin-bottom: 24px;
+  position: relative;
+  overflow: hidden;
+  transition: border-color 0.3s, transform 0.2s;
+}
+
+.content-card::before {
+  content: '';
+  position: absolute;
+  top: 0; left: 0;
+  width: 3px; height: 100%;
+  background: linear-gradient(to bottom, var(--gold), var(--red));
+}
+
+.content-card:hover {
+  border-color: rgba(212,175,55,0.5);
+  transform: translateY(-2px);
+}
+
+.card-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 12px;
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.card-icon {
+  width: 28px; height: 28px;
+  background: rgba(212,175,55,0.15);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-size: 0.9rem;
+  flex-shrink: 0;
+}
+
+.card-text {
+  font-size: 0.9rem;
+  color: rgba(255,248,231,0.85);
+  line-height: 1.8;
+}
+
+.card-text p { margin-bottom: 10px; }
+.card-text p:last-child { margin-bottom: 0; }
+
+/* Image block */
+.img-block {
+  border-radius: 12px;
+  overflow: hidden;
+  margin-bottom: 24px;
+  position: relative;
+  border: 1px solid rgba(212,175,55,0.2);
+}
+
+.img-block img {
+  width: 100%;
+  height: 220px;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.5s ease;
+}
+
+.img-block:hover img { transform: scale(1.03); }
+
+.img-caption {
+  position: absolute;
+  bottom: 0; left: 0; right: 0;
+  background: linear-gradient(to top, rgba(0,0,0,0.85), transparent);
+  padding: 20px 14px 12px;
+  font-size: 0.78rem;
+  color: var(--gold-pale);
+  font-style: italic;
+}
+
+/* Grid layout */
+.grid-2 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+  gap: 20px;
+  margin-bottom: 24px;
+}
+
+.grid-3 {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+  gap: 16px;
+  margin-bottom: 24px;
+}
+
+/* Highlight box */
+.highlight-box {
+  background: linear-gradient(135deg, rgba(192,57,43,0.15) 0%, rgba(212,175,55,0.1) 100%);
+  border: 1px solid rgba(212,175,55,0.3);
+  border-left: 4px solid var(--gold);
+  border-radius: 0 12px 12px 0;
+  padding: 20px 20px 20px 24px;
+  margin-bottom: 24px;
+}
+
+.highlight-box .hl-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 8px;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+}
+
+/* List styled */
+.styled-list {
+  list-style: none;
+  padding: 0;
+}
+
+.styled-list li {
+  padding: 8px 0;
+  font-size: 0.9rem;
+  color: rgba(255,248,231,0.85);
+  border-bottom: 1px solid rgba(212,175,55,0.1);
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+}
+
+.styled-list li:last-child { border-bottom: none; }
+
+.li-bullet {
+  color: var(--gold);
+  flex-shrink: 0;
+  margin-top: 2px;
+  font-size: 0.7rem;
+}
+
+/* Process flow */
+.process-flow {
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+}
+
+.process-step {
+  display: flex;
+  gap: 16px;
+  align-items: flex-start;
+}
+
+.process-step-line {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex-shrink: 0;
+}
+
+.process-dot {
+  width: 32px; height: 32px;
+  background: var(--red);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.75rem;
+  font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.process-connector {
+  width: 2px;
+  flex: 1;
+  min-height: 20px;
+  background: linear-gradient(to bottom, var(--gold), rgba(212,175,55,0.1));
+  margin: 4px 0;
+}
+
+.process-content {
+  padding-bottom: 24px;
+  flex: 1;
+}
+
+.process-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+/* Stat cards */
+.stat-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(212,175,55,0.2);
+  border-radius: 12px;
+  padding: 20px;
+  text-align: center;
+}
+
+.stat-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 2rem;
+  font-weight: 800;
+  color: var(--gold);
+  display: block;
+  line-height: 1;
+  margin-bottom: 4px;
+}
+
+.stat-label {
+  font-size: 0.78rem;
+  color: rgba(255,248,231,0.6);
+}
+
+/* Tag badges */
+.tag-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin: 12px 0;
+}
+
+.tag {
+  background: rgba(192,57,43,0.2);
+  border: 1px solid rgba(192,57,43,0.5);
+  color: #FF8A80;
+  font-size: 0.75rem;
+  padding: 4px 12px;
+  border-radius: 20px;
+  font-family: 'Montserrat', sans-serif;
+}
+
+.tag.gold {
+  background: rgba(212,175,55,0.15);
+  border-color: rgba(212,175,55,0.4);
+  color: var(--gold);
+}
+
+/* ===== BIG SECTION BACKGROUNDS ===== */
+.section-bg-dark {
+  background: #000;
+}
+
+.section-bg-red {
+  background: linear-gradient(135deg, #1A0000 0%, #2D0000 100%);
+}
+
+.section-bg-mid {
+  background: linear-gradient(135deg, #0A0000 0%, #1A0505 100%);
+}
+
+/* ===== ORNAMENTAL DIVIDERS ===== */
+.orn-divider {
+  text-align: center;
+  padding: 20px 0;
+  color: var(--gold);
+  opacity: 0.5;
+  font-size: 1.2rem;
+  letter-spacing: 8px;
+}
+
+/* ===== QUIZ SECTION ===== */
+.quiz-container {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 16px;
+  padding: 28px 24px;
+  margin-bottom: 24px;
+}
+
+.quiz-question {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: #fff;
+  margin-bottom: 18px;
+  line-height: 1.5;
+}
+
+.quiz-num {
+  color: var(--gold);
+  font-size: 0.75rem;
+  letter-spacing: 2px;
+  display: block;
+  margin-bottom: 6px;
+}
+
+.quiz-options {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.quiz-opt {
+  background: rgba(255,255,255,0.04);
+  border: 1px solid rgba(255,255,255,0.1);
+  border-radius: 8px;
+  padding: 12px 16px;
+  cursor: pointer;
+  font-size: 0.88rem;
+  color: rgba(255,248,231,0.8);
+  transition: all 0.2s;
+  display: flex;
+  gap: 12px;
+  align-items: center;
+  text-align: left;
+}
+
+.quiz-opt:hover {
+  border-color: rgba(212,175,55,0.4);
+  background: rgba(212,175,55,0.08);
+  color: #fff;
+}
+
+.quiz-opt.correct {
+  background: rgba(0,180,100,0.15);
+  border-color: #00B464;
+  color: #7EE8A2;
+}
+
+.quiz-opt.wrong {
+  background: rgba(192,57,43,0.2);
+  border-color: var(--red);
+  color: #FF8A80;
+}
+
+.opt-letter {
+  width: 24px; height: 24px;
+  background: rgba(212,175,55,0.1);
+  border: 1px solid rgba(212,175,55,0.3);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.7rem;
+  font-weight: 700;
+  color: var(--gold);
+  flex-shrink: 0;
+}
+
+.quiz-feedback {
+  margin-top: 12px;
+  padding: 10px 14px;
+  border-radius: 8px;
+  font-size: 0.85rem;
+  display: none;
+}
+
+.quiz-feedback.show { display: block; }
+.quiz-feedback.good { background: rgba(0,180,100,0.1); color: #7EE8A2; border: 1px solid rgba(0,180,100,0.3); }
+.quiz-feedback.bad { background: rgba(192,57,43,0.1); color: #FF8A80; border: 1px solid rgba(192,57,43,0.3); }
+
+.quiz-score-box {
+  text-align: center;
+  padding: 30px 20px;
+  background: linear-gradient(135deg, rgba(212,175,55,0.1) 0%, rgba(192,57,43,0.1) 100%);
+  border: 2px solid var(--gold);
+  border-radius: 16px;
+  display: none;
+  animation: scaleIn 0.5s ease;
+}
+
+.quiz-score-box.show { display: block; }
+
+.score-num {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 4rem;
+  font-weight: 800;
+  color: var(--gold);
+  display: block;
+  animation: glowPulse 2s ease-in-out infinite;
+}
+
+.quiz-submit {
+  display: block;
+  width: 100%;
+  margin-top: 16px;
+  padding: 14px;
+  background: linear-gradient(135deg, var(--red) 0%, var(--red-dark) 100%);
+  border: 1px solid var(--gold);
+  border-radius: 8px;
+  color: var(--gold);
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  cursor: pointer;
+  transition: all 0.2s;
+}
+
+.quiz-submit:hover {
+  background: linear-gradient(135deg, #E74C3C 0%, #C0392B 100%);
+  box-shadow: 0 0 20px rgba(192,57,43,0.4);
+}
+
+/* ===== MEMBER CARDS ===== */
+.member-card {
+  background: rgba(255,255,255,0.03);
+  border: 1px solid rgba(212,175,55,0.2);
+  border-radius: 16px;
+  padding: 24px 20px;
+  text-align: center;
+  transition: all 0.3s;
+  animation: float 4s ease-in-out infinite;
+}
+
+.member-card:nth-child(2) { animation-delay: -1s; }
+.member-card:nth-child(3) { animation-delay: -2s; }
+.member-card:nth-child(4) { animation-delay: -0.5s; }
+.member-card:nth-child(5) { animation-delay: -1.5s; }
+.member-card:nth-child(6) { animation-delay: -2.5s; }
+
+.member-card:hover {
+  border-color: var(--gold);
+  background: rgba(212,175,55,0.05);
+  transform: translateY(-4px) !important;
+  animation-play-state: paused;
+}
+
+.member-avatar {
+  width: 64px; height: 64px;
+  background: linear-gradient(135deg, var(--red-dark) 0%, var(--red) 100%);
+  border: 2px solid var(--gold);
+  border-radius: 50%;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 12px;
+  font-family: 'Ma Shan Zheng', cursive;
+  font-size: 1.5rem;
+  color: var(--gold);
+}
+
+.member-name {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.85rem;
+  font-weight: 700;
+  color: #fff;
+  margin-bottom: 4px;
+}
+
+.member-role {
+  font-size: 0.73rem;
+  color: var(--gold);
+  letter-spacing: 1px;
+}
+
+/* ===== FOOTER ===== */
+footer {
+  background: #000;
+  border-top: 1px solid rgba(212,175,55,0.2);
+  padding: 40px 20px 60px;
+  text-align: center;
+}
+
+.footer-logo {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 1.5rem;
+  font-weight: 800;
+  color: var(--gold);
+  margin-bottom: 4px;
+}
+
+.footer-sub {
+  font-size: 0.8rem;
+  color: rgba(212,175,55,0.5);
+  letter-spacing: 3px;
+  margin-bottom: 20px;
+}
+
+.footer-credits {
+  font-size: 0.75rem;
+  color: rgba(255,248,231,0.4);
+}
+
+/* Scroll animation observer */
+.reveal {
+  opacity: 0;
+  transform: translateY(30px);
+  transition: opacity 0.7s ease, transform 0.7s ease;
+}
+
+.reveal.visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* ===== CHINESE CLOUD ANIMATION ===== */
+.floating-cloud {
+  position: absolute;
+  opacity: 0.06;
+  animation: cloudDrift linear infinite;
+  pointer-events: none;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  .grid-2 { grid-template-columns: 1fr; }
+  .grid-3 { grid-template-columns: 1fr 1fr; }
+  .img-block img { height: 180px; }
+  .lantern-body { width: 22px; height: 40px; }
+}
+
+/* Callout box for important facts */
+.callout {
+  background: linear-gradient(135deg, rgba(192,57,43,0.2), rgba(212,175,55,0.1));
+  border-left: 4px solid var(--red-light);
+  border-radius: 0 12px 12px 0;
+  padding: 18px 20px;
+  margin: 20px 0;
+}
+
+.callout .callout-title {
+  font-family: 'Montserrat', sans-serif;
+  font-size: 0.8rem;
+  font-weight: 700;
+  color: #FF8A80;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin-bottom: 6px;
+}
+
+/* Animated background dots for sections */
+.section-dots {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.bio-particle {
+  position: absolute;
+  width: 4px; height: 4px;
+  border-radius: 50%;
+  background: var(--gold);
+  opacity: 0;
+  animation: particleDrift 6s ease-in infinite;
+}
+</style>
+</head>
+<body>
+
+<!-- ===== FLOATING NAV ===== -->
+<nav id="floating-nav">
+  <div class="nav-inner">
+    <div class="nav-logo">🐉 BIO X-F</div>
+    <button class="nav-btn" onclick="scrollTo('#pengertian')">Pengertian</button>
+    <button class="nav-btn" onclick="scrollTo('#penyebab')">Penyebab</button>
+    <button class="nav-btn" onclick="scrollTo('#jenis')">Polutan</button>
+    <button class="nav-btn" onclick="scrollTo('#sumber')">Sumber</button>
+    <button class="nav-btn" onclick="scrollTo('#dampak')">Dampak</button>
+    <button class="nav-btn" onclick="scrollTo('#mekanisme')">Mekanisme</button>
+    <button class="nav-btn" onclick="scrollTo('#kasus')">Kasus</button>
+    <button class="nav-btn" onclick="scrollTo('#upaya')">Upaya</button>
+    <button class="nav-btn" onclick="scrollTo('#pelajar')">Pelajar</button>
+    <button class="nav-btn" onclick="scrollTo('#quiz')">Quiz</button>
+    <button class="nav-btn" onclick="scrollTo('#anggota')">Anggota</button>
+  </div>
+</nav>
+
+<!-- ===== HERO ===== -->
+<section id="hero">
+  <div class="hero-bg-pattern"></div>
+
+  <!-- Floating clouds -->
+  <svg class="floating-cloud" style="top:10%;left:-5%;width:300px;animation-duration:35s;animation-delay:0s;" viewBox="0 0 200 80" fill="gold">
+    <ellipse cx="100" cy="50" rx="90" ry="30"/>
+    <ellipse cx="60" cy="35" rx="45" ry="25"/>
+    <ellipse cx="140" cy="35" rx="45" ry="25"/>
+    <ellipse cx="100" cy="25" rx="35" ry="20"/>
+  </svg>
+  <svg class="floating-cloud" style="top:60%;left:-5%;width:200px;animation-duration:45s;animation-delay:-15s;" viewBox="0 0 200 80" fill="gold">
+    <ellipse cx="100" cy="50" rx="90" ry="30"/>
+    <ellipse cx="60" cy="35" rx="45" ry="25"/>
+    <ellipse cx="140" cy="35" rx="45" ry="25"/>
+    <ellipse cx="100" cy="25" rx="35" ry="20"/>
+  </svg>
+
+  <!-- Lanterns -->
+  <div class="lantern-container">
+    <div class="lantern" style="margin-top:-10px">
+      <div class="lantern-string"></div>
+      <div class="lantern-body"></div>
+      <div class="lantern-tassel"></div>
+    </div>
+    <div class="lantern" style="margin-top:20px">
+      <div class="lantern-string" style="height:60px"></div>
+      <div class="lantern-body"></div>
+      <div class="lantern-tassel"></div>
+    </div>
+    <div class="lantern" style="margin-top:5px">
+      <div class="lantern-string" style="height:50px"></div>
+      <div class="lantern-body"></div>
+      <div class="lantern-tassel"></div>
+    </div>
+    <div class="lantern" style="margin-top:25px">
+      <div class="lantern-string" style="height:45px"></div>
+      <div class="lantern-body"></div>
+      <div class="lantern-tassel"></div>
+    </div>
+    <div class="lantern" style="margin-top:0px">
+      <div class="lantern-string"></div>
+      <div class="lantern-body"></div>
+      <div class="lantern-tassel"></div>
+    </div>
+  </div>
+
+  <!-- Particles -->
+  <div class="particles" id="heroParticles"></div>
+
+  <!-- Content -->
+  <div class="hero-badge">✦ BIOLOGI SMA · KELAS X ✦</div>
+  <h1 class="hero-title">BIOLOGY X-F</h1>
+  <div class="hero-sub">KELOMPOK DRACIN</div>
+  <div class="hero-topic">POLUSI UDARA</div>
+  <p class="hero-desc">Jelajahi materi lengkap dan mendalam tentang polusi udara — mulai dari pengertian, penyebab, dampak nyata, hingga upaya pelestariannya</p>
+
+  <!-- Short Video Button -->
+  <button class="short-video-btn" onclick="openVideoModal()" style="animation: fadeUp 1s 1.1s ease both;">
+    <span class="short-video-icon">▶</span>
+    <span>Short Video</span>
+  </button>
+
+  <!-- Dragon -->
+  <div class="dragon-banner">
+    <div class="dragon-svg">🐉〰〰〰〰〰〰〰〰🐉</div>
+  </div>
+
+  <!-- Scroll hint -->
+  <div class="scroll-hint">
+    <span>SCROLL</span>
+    <div class="scroll-hint-arrow"></div>
+  </div>
+</section>
+
+<!-- ===== ORNAMENTAL DIVIDER ===== -->
+<div style="background:#000;text-align:center;padding:24px 20px;overflow:hidden;position:relative;">
+  <svg viewBox="0 0 400 60" style="width:100%;max-width:600px;opacity:0.4;" fill="none" xmlns="http://www.w3.org/2000/svg">
+    <path d="M0 30 Q50 10 100 30 Q150 50 200 30 Q250 10 300 30 Q350 50 400 30" stroke="#D4AF37" stroke-width="1.5"/>
+    <circle cx="200" cy="30" r="8" stroke="#D4AF37" stroke-width="1.5"/>
+    <circle cx="200" cy="30" r="4" fill="#D4AF37"/>
+    <path d="M185 30 L192 30M208 30 L215 30" stroke="#D4AF37" stroke-width="1.5"/>
+    <path d="M50 30 L60 30M340 30 L350 30" stroke="#D4AF37" stroke-width="1"/>
+  </svg>
+</div>
+
+<!-- ===== SECTION 1: PENGERTIAN ===== -->
+<section id="pengertian" class="section-bg-dark">
+  <div class="section-wrapper">
+    <div class="section-head reveal">
+      <span class="section-num">一</span>
+      <div class="section-label">BAGIAN PERTAMA</div>
+      <h2 class="section-title">Pengertian Polusi Udara</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="img-block reveal">
+      <img src="https://images.unsplash.com/photo-1569025690938-a00729c9e1f9?w=900&q=80" alt="Polusi udara kota besar" loading="lazy">
+      <div class="img-caption">📸 Kabut polusi (smog) menutupi langit kota industri modern</div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">📖</div>Definisi Polusi Udara</div>
+      <div class="card-text">
+        <p><strong style="color:var(--gold)">Polusi udara</strong> atau pencemaran udara adalah masuknya atau dimasukkannya zat, energi, dan/atau komponen lain ke dalam udara ambien oleh kegiatan manusia sehingga mutu udara turun sampai ke tingkat tertentu yang menyebabkan atau mempengaruhi kesehatan manusia, makhluk hidup lain, dan/atau lingkungan hidup.</p>
+        <p>Secara ilmiah, polusi udara terjadi ketika konsentrasi senyawa berbahaya di atmosfer melebihi batas ambang yang ditetapkan — yaitu kemampuan alam untuk menguraikan atau menetralkan zat tersebut secara alami. Polutan dapat berupa partikel padat, tetes cairan, maupun gas yang bercampur dengan udara.</p>
+        <p>Udara bersih secara alami tersusun atas: Nitrogen (N₂) 78,09%, Oksigen (O₂) 20,94%, Argon (Ar) 0,93%, Karbon dioksida (CO₂) 0,04%, serta gas mulia dan uap air dalam jumlah sangat kecil. Ketika komposisi ini terganggu oleh zat-zat berbahaya, itulah yang kita sebut polusi udara.</p>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="content-card">
+        <div class="card-title"><div class="card-icon">⚗️</div>Polutan Primer</div>
+        <div class="card-text">
+          <p>Zat pencemar yang langsung dilepaskan ke atmosfer dari sumbernya, misalnya asap kendaraan bermotor yang mengandung CO, HC, dan NOₓ. Polutan primer masuk langsung ke udara tanpa transformasi kimia terlebih dahulu.</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <div class="card-title"><div class="card-icon">🔬</div>Polutan Sekunder</div>
+        <div class="card-text">
+          <p>Terbentuk dari reaksi kimia atau fotokimia antara polutan primer di atmosfer. Contoh: ozon (O₃) troposfer yang terbentuk dari reaksi NOₓ dan senyawa organik volatil (VOC) di bawah sinar matahari.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="highlight-box reveal">
+      <div class="hl-title">🌡️ Ambang Batas WHO</div>
+      <div class="card-text">
+        <p>WHO (2021) menetapkan pedoman kualitas udara (AQG) baru yang lebih ketat: PM2.5 tidak boleh melebihi rata-rata tahunan <strong style="color:var(--gold)">5 μg/m³</strong> dan rata-rata 24 jam <strong style="color:var(--gold)">15 μg/m³</strong>. Ironisnya, lebih dari 99% penduduk dunia tinggal di wilayah yang udara ambiennya melebihi pedoman WHO — terutama di Asia Selatan dan Asia Tenggara termasuk Indonesia.</p>
+      </div>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="stat-card">
+        <span class="stat-num">7 Juta</span>
+        <div class="stat-label">kematian/tahun akibat polusi udara (WHO)</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">99%</span>
+        <div class="stat-label">populasi dunia hirup udara melampaui standar WHO</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">Rp 19 T</span>
+        <div class="stat-label">kerugian ekonomi Indonesia/tahun akibat polusi udara</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="background:#0A0000;text-align:center;padding:16px;color:rgba(212,175,55,0.3);letter-spacing:12px;font-size:0.9rem;">✦ ✦ ✦ ✦ ✦</div>
+
+<!-- ===== SECTION 2: PENYEBAB ===== -->
+<section id="penyebab" class="section-bg-red">
+  <div class="section-wrapper">
+    <div class="section-head reveal">
+      <span class="section-num">二</span>
+      <div class="section-label">BAGIAN KEDUA</div>
+      <h2 class="section-title">Penyebab Polusi Udara</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="img-block">
+        <img src="https://images.unsplash.com/photo-1611273426858-450d8e3c9fce?w=700&q=80" alt="Cerobong pabrik" loading="lazy">
+        <div class="img-caption">🏭 Cerobong asap pabrik industri berat</div>
+      </div>
+      <div class="img-block">
+        <img src="https://images.unsplash.com/photo-1561486462-89834a03cb72?w=700&q=80" alt="Kendaraan bermotor" loading="lazy">
+        <div class="img-caption">🚗 Kemacetan kendaraan bermotor di perkotaan</div>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🏭</div>A. Kegiatan Industri dan Pembakaran Bahan Bakar Fosil</div>
+      <div class="card-text">
+        <p>Industri merupakan penyumbang polutan udara terbesar secara global. Pembangkit listrik berbahan bakar batubara dan minyak bumi melepaskan sulfur dioksida (SO₂), nitrogen oksida (NOₓ), karbon monoksida (CO), dan partikel halus (PM2.5 & PM10) dalam jumlah masif ke atmosfer.</p>
+        <p>Proses pembakaran tak sempurna menghasilkan jelaga (soot) dan polycyclic aromatic hydrocarbons (PAH) yang sangat berbahaya bagi sistem pernapasan. Pabrik semen, baja, dan tekstil juga menghasilkan debu dan gas beracun yang spesifik sesuai jenis industrinya.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🚗</div>B. Emisi Kendaraan Bermotor</div>
+      <div class="card-text">
+        <p>Di kawasan perkotaan, kendaraan bermotor bertanggung jawab atas 70-80% emisi CO dan NOₓ. Gas buang kendaraan mengandung campuran berbahaya: karbon monoksida (CO) dari pembakaran tidak sempurna, hidrokarbon (HC) dari bahan bakar yang tidak terbakar, nitrogen oksida (NOₓ) dari suhu tinggi di ruang bakar, timbal (Pb) pada kendaraan lama, dan partikel fine particulate matter.</p>
+        <p>Reaksi antara NOₓ dan HC di bawah sinar ultraviolet menghasilkan ozon troposfer (O₃) yang merupakan komponen utama smog fotokimia — fenomena umum di kota-kota besar Asia termasuk Jakarta dan Surabaya.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🔥</div>C. Kebakaran Hutan dan Lahan (Karhutla)</div>
+      <div class="card-text">
+        <p>Indonesia menghadapi masalah serius kebakaran hutan dan lahan gambut, terutama di Kalimantan dan Sumatera. Pembakaran lahan untuk pembukaan perkebunan kelapa sawit dan akasia menghasilkan asap tebal yang mengandung PM2.5, CO, CO₂, dan VOC dalam konsentrasi ekstrem.</p>
+        <p>Pada kejadian karhutla parah (2015, 2019), indeks kualitas udara (AQI) di beberapa kota mencapai angka 2000+ ISPU — jauh di atas kategori "berbahaya". Asap karhutla Indonesia bahkan menyebar lintas negara ke Malaysia, Singapura, dan Thailand, menciptakan krisis kesehatan regional.</p>
+      </div>
+    </div>
+
+    <div class="img-block reveal">
+      <img src="https://images.unsplash.com/photo-1607707297657-0c5c49d80f6c?w=900&q=80" alt="Kebakaran hutan" loading="lazy">
+      <div class="img-caption">🔥 Kebakaran hutan dan lahan gambut menghasilkan asap tebal yang sangat berbahaya</div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🌾</div>D. Aktivitas Pertanian</div>
+      <div class="card-text">
+        <p>Sektor pertanian menyumbang polusi udara melalui beberapa mekanisme: pembakaran jerami setelah panen yang masif di areal persawahan, penggunaan pupuk nitrogen yang menghasilkan gas N₂O (dinitrogen oksida — gas rumah kaca 298x lebih kuat dari CO₂), emisi metan (CH₄) dari lahan sawah dan peternakan sapi, serta penyemprotan pestisida yang mengandung VOC berbahaya.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🏠</div>E. Sumber Dalam Ruangan (Indoor Air Pollution)</div>
+      <div class="card-text">
+        <p>WHO mencatat bahwa polusi udara dalam ruangan membunuh sekitar 3,2 juta orang per tahun, terutama di negara berkembang. Pembakaran biomassa (kayu, arang, kotoran hewan) untuk memasak di dapur tertutup menghasilkan konsentrasi PM2.5 yang sangat tinggi. Bahan bangunan mengandung formaldehida, radon dari batuan alam, cat dan furnitur yang melepas VOC, serta produk pembersih rumah tangga yang mengandung senyawa kimia berbahaya.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🌋</div>F. Sumber Alamiah</div>
+      <div class="card-text">
+        <p>Alam sendiri berkontribusi pada polusi udara meski dalam siklus yang seimbang: letusan gunung berapi melepaskan SO₂, CO₂, H₂S, abu vulkanik, dan partikel halus dalam jumlah raksasa. Debu gurun (khususnya dari Sahara dan Gobi) dapat terbawa angin ribuan kilometer. Kebakaran hutan alami akibat petir, biogenic VOC dari vegetasi, garam laut dari ombak, dan spora jamur serta serbuk sari tanaman juga merupakan pencemar alami.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="background:#000;text-align:center;padding:16px;color:rgba(212,175,55,0.3);letter-spacing:12px;font-size:0.9rem;">⟐ ⟐ ⟐ ⟐ ⟐</div>
+
+<!-- ===== SECTION 3: JENIS POLUTAN ===== -->
+<section id="jenis" class="section-bg-dark">
+  <div class="section-wrapper">
+    <div class="section-head reveal">
+      <span class="section-num">三</span>
+      <div class="section-label">BAGIAN KETIGA</div>
+      <h2 class="section-title">Jenis-jenis Polutan Udara</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">💨</div>1. Karbon Monoksida (CO)</div>
+      <div class="card-text">
+        <p>Gas tidak berwarna, tidak berbau, dan tidak berasa yang sangat berbahaya karena tidak terdeteksi oleh indera manusia. Terbentuk dari pembakaran tidak sempurna bahan bakar yang mengandung karbon.</p>
+        <p>CO berikatan dengan hemoglobin dalam darah membentuk karboksihemoglobin (COHb) dengan afinitas 200-250 kali lebih kuat dari oksigen, menyebabkan jaringan tubuh kekurangan oksigen (hipoksia). Konsentrasi >200 ppm menyebabkan pusing dan pingsan; >1000 ppm dapat mematikan dalam hitungan menit. Sumber utama: gas buang kendaraan, industri, dan pembakaran sampah.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🫧</div>2. Partikulat (PM2.5 & PM10)</div>
+      <div class="card-text">
+        <p>Partikel tersuspensi di udara dengan ukuran berbeda: PM10 (diameter ≤10 mikrometer) dan PM2.5 (diameter ≤2,5 mikrometer). PM2.5 merupakan yang paling berbahaya karena ukurannya yang sangat kecil memungkinkannya menembus jauh ke dalam alveolus paru-paru, bahkan masuk ke aliran darah.</p>
+        <p>PM2.5 mengandung campuran sulfat, nitrat, amonia, karbon organik, karbon hitam (jelaga), dan logam berat. Paparan kronis PM2.5 dikaitkan dengan penyakit jantung, stroke, kanker paru, dan gangguan neurodegeneratif. Debu industri, asap kendaraan diesel, dan asap karhutla adalah sumber utamanya.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">⚡</div>3. Nitrogen Oksida (NOₓ: NO & NO₂)</div>
+      <div class="card-text">
+        <p>Terbentuk ketika nitrogen dan oksigen bereaksi pada suhu tinggi (>800°C) dalam ruang bakar mesin atau tungku industri. NO (nitric oxide) berwarna tidak berwarna, sedangkan NO₂ (nitrogen dioksida) berwarna coklat kemerahan dengan bau menyengat.</p>
+        <p>NO₂ bersifat iritan kuat terhadap saluran pernapasan, memperparah asma dan bronkitis. Di atmosfer, NOₓ bereaksi dengan air membentuk asam nitrat (HNO₃) yang menyebabkan hujan asam, dan bereaksi dengan VOC menghasilkan ozon troposfer. Pembangkit listrik dan kendaraan bermotor adalah penyumbang NOₓ terbesar.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🌫️</div>4. Sulfur Dioksida (SO₂)</div>
+      <div class="card-text">
+        <p>Gas tidak berwarna dengan bau menyengat dan rasa asam, terbentuk dari pembakaran bahan bakar fosil yang mengandung belerang (batubara dan minyak bumi) serta aktivitas vulkanik. SO₂ sangat larut dalam air dan dengan cepat diserap oleh saluran pernapasan bagian atas.</p>
+        <p>SO₂ menyebabkan bronkospasme, memperparah penyakit pernapasan, dan bersama NOₓ merupakan prekursor utama hujan asam (acid rain) melalui reaksi: SO₂ + H₂O → H₂SO₃ → H₂SO₄. Hujan asam ini merusak ekosistem danau, hutan, dan bangunan.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">☁️</div>5. Ozon Troposfer (O₃)</div>
+      <div class="card-text">
+        <p>Berbeda dengan ozon stratosfer yang melindungi bumi dari UV, ozon troposfer adalah polutan sekunder berbahaya yang terbentuk melalui reaksi fotokimia: NOₓ + VOC + sinar matahari → O₃. Ozon troposfer adalah komponen utama smog fotokimia yang khas di kota-kota dengan banyak kendaraan dan paparan sinar matahari tinggi.</p>
+        <p>Ozon troposfer merusak jaringan paru-paru, memicu asma, mengurangi kapasitas paru-paru, dan mengganggu fotosintesis tanaman. Tanaman yang terpapar O₃ tinggi mengalami penurunan hasil panen hingga 30% — ancaman serius bagi ketahanan pangan.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🧪</div>6. Senyawa Organik Volatil (VOC)</div>
+      <div class="card-text">
+        <p>Kelompok besar senyawa organik yang mudah menguap pada suhu kamar, mencakup benzena, toluena, xilena, formaldehida, dan ratusan senyawa lainnya. Sumber VOC sangat beragam: bahan bakar yang tidak terbakar sempurna, cat dan pelarut, produk rumah tangga, pencetak/printer, hingga emisi alami dari vegetasi (isoprena dan terpena dari hutan).</p>
+        <p>Benzena adalah karsinogen kelas 1 yang menyebabkan leukemia. Formaldehida menyebabkan iritasi pernapasan dan kanker nasofaring. VOC juga berperan penting sebagai prekursor ozon dan aerosol organik sekunder (SOA) yang membentuk partikel PM2.5.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">☢️</div>7. Logam Berat (Pb, Hg, Cd, As)</div>
+      <div class="card-text">
+        <p>Timbal (Pb) pernah menjadi polutan dominan dari bensin bertimbal; meski kini telah dilarang di banyak negara, Pb masih ditemukan dari industri smelter, baterai, dan cat lama. Merkuri (Hg) dari pembangkit batubara dan tambang emas tradisional (ASGM) sangat berbahaya karena bioakumulasi dalam rantai makanan. Kadmium (Cd) dari industri nikel-kadmium dan arsenik (As) dari industri tertentu juga mengancam kesehatan melalui udara, air, dan tanah.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🌿</div>8. Gas Rumah Kaca (CO₂, CH₄, N₂O, HFC)</div>
+      <div class="card-text">
+        <p>Karbon dioksida (CO₂) adalah GRK utama dari pembakaran bahan bakar fosil — konsentrasinya telah meningkat dari 280 ppm (pra-industri) menjadi 421 ppm (2023), tertinggi dalam 3 juta tahun terakhir. Metan (CH₄) 28-34x lebih kuat dari CO₂ dalam 100 tahun, bersumber dari sampah organik, ternak, dan sawah. N₂O (298x lebih kuat dari CO₂) dari pupuk nitrogen dan pembakaran biomassa. Hidrofluorokarbon (HFC) dari AC dan kulkas dengan potensi pemanasan global ribuan kali CO₂.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="background:#0A0000;padding:30px 20px;text-align:center;overflow:hidden;position:relative;">
+  <svg viewBox="0 0 400 40" style="width:100%;max-width:500px;opacity:0.35;" fill="none">
+    <path d="M0 20 Q25 5 50 20 Q75 35 100 20 Q125 5 150 20 Q175 35 200 20 Q225 5 250 20 Q275 35 300 20 Q325 5 350 20 Q375 35 400 20" stroke="#D4AF37" stroke-width="1.5"/>
+  </svg>
+</div>
+
+<!-- ===== SECTION 4: SUMBER POLUSI ===== -->
+<section id="sumber" class="section-bg-mid">
+  <div class="section-wrapper">
+    <div class="section-head reveal">
+      <span class="section-num">四</span>
+      <div class="section-label">BAGIAN KEEMPAT</div>
+      <h2 class="section-title">Sumber-sumber Polusi Udara</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="img-block reveal">
+      <img src="https://images.unsplash.com/photo-1497435334941-8c899ee9e8e9?w=900&q=80" alt="Pembangkit listrik batubara" loading="lazy">
+      <div class="img-caption">⚡ Pembangkit listrik tenaga batubara — salah satu penyumbang emisi terbesar</div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🗂️</div>Klasifikasi Sumber Berdasarkan Sifat</div>
+      <div class="card-text">
+        <p><strong style="color:var(--gold)">Sumber Bergerak (Mobile Sources):</strong> Kendaraan bermotor (mobil, motor, truk, bus), pesawat terbang, kapal laut, dan kereta api. Merupakan sumber dominan di kawasan perkotaan padat. Di Jakarta, kendaraan bermotor menyumbang ~75% emisi CO dan ~30% PM2.5.</p>
+        <p><strong style="color:var(--gold)">Sumber Tidak Bergerak/Titik (Stationary/Point Sources):</strong> Cerobong asap pabrik, pembangkit listrik, kilang minyak, dan smelter logam. Melepaskan polutan dari satu titik tetap yang memungkinkan pemantauan dan regulasi lebih mudah.</p>
+        <p><strong style="color:var(--gold)">Sumber Area (Area/Fugitive Sources):</strong> Pertanian, TPA sampah, tambang terbuka, konstruksi, penggunaan pelarut, dan kebakaran terbuka. Sulit diidentifikasi secara tepat karena tersebar luas.</p>
+        <p><strong style="color:var(--gold)">Sumber Alam (Natural Sources):</strong> Gunung berapi, tanah dan vegetasi, petir, debu mineral dari gurun, dan spray laut. Umumnya dalam keseimbangan alami dengan kemampuan penyerapan alam, namun tetap berkontribusi pada beban polutan regional.</p>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="img-block">
+        <img src="https://images.unsplash.com/photo-1532996122724-e3c354a0b15b?w=600&q=80" alt="Sampah terbakar" loading="lazy">
+        <div class="img-caption">🗑️ Pembakaran sampah terbuka sangat berbahaya</div>
+      </div>
+      <div class="img-block">
+        <img src="https://images.unsplash.com/photo-1630694093867-4b947d812bf0?w=600&q=80" alt="Deforestrasi" loading="lazy">
+        <div class="img-caption">🌲 Deforestasi memperparah polusi dan perubahan iklim</div>
+      </div>
+    </div>
+
+    <div class="highlight-box reveal">
+      <div class="hl-title">🇮🇩 Kondisi Indonesia</div>
+      <div class="card-text">
+        <p>Menurut IQAir (2023), Jakarta sempat beberapa kali menjadi kota dengan polusi udara terburuk di dunia. Tiga sektor terbesar penghasil emisi di Indonesia adalah: (1) Energi dan transportasi ~40%, (2) Pertanian dan penggunaan lahan ~35%, dan (3) Industri ~25%. Sumatera dan Kalimantan menjadi hotspot emisi dari karhutla dan industri ekstraktif.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🌏</div>Penyebaran Polutan di Atmosfer</div>
+      <div class="card-text">
+        <p>Setelah lepas ke atmosfer, polutan tersebar melalui adveksi (transportasi horizontal oleh angin) dan difusi turbulen (penyebaran vertikal dan horizontal akibat turbulensi atmosfer). Topografi mempengaruhi penyebaran secara signifikan: inverssi suhu (temperature inversion) dapat memerangkap polutan di dekat permukaan bumi — situasi ini sering terjadi di Jakarta pada musim kemarau, menciptakan lapisan smog yang tebal di permukaan.</p>
+        <p>Hujan berperan sebagai pembersih alami atmosfer melalui proses wet deposition, namun polutan asam yang dibawa hujan justru mencemari tanah dan perairan. Polutan berukuran halus seperti PM2.5 dan gas tertentu dapat bertahan di atmosfer selama berhari-hari hingga berminggu-minggu, memungkinkan transportasi lintas benua.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="background:#000;text-align:center;padding:16px;color:rgba(212,175,55,0.3);letter-spacing:12px;font-size:0.9rem;">龍 龍 龍 龍 龍</div>
+
+<!-- ===== SECTION 5: DAMPAK ===== -->
+<section id="dampak" class="section-bg-dark">
+  <div class="section-wrapper">
+    <div class="section-head reveal">
+      <span class="section-num">五</span>
+      <div class="section-label">BAGIAN KELIMA</div>
+      <h2 class="section-title">Dampak Polusi Udara</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <!-- KESEHATAN -->
+    <div class="highlight-box reveal" style="margin-bottom:20px">
+      <div class="hl-title" style="color:var(--red-light)">🫁 A. DAMPAK TERHADAP KESEHATAN MANUSIA</div>
+    </div>
+
+    <div class="img-block reveal">
+      <img src="https://images.unsplash.com/photo-1584467735871-8e4e1c96f839?w=900&q=80" alt="Orang pakai masker polusi" loading="lazy">
+      <div class="img-caption">😷 Warga menggunakan masker N95 sebagai perlindungan dari polusi parah</div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🫁</div>Sistem Pernapasan</div>
+      <div class="card-text">
+        <p>Polutan udara menyerang sistem pernapasan melalui berbagai mekanisme. PM2.5 dan PM10 masuk melalui hidung dan mulut, mengendap di berbagai bagian saluran pernapasan. Partikel yang lebih besar (PM10) tertahan di hidung, faring, dan bronkus oleh mukus dan silia. PM2.5 lolos hingga alveolus, bahkan menembus membran alveolar dan masuk ke aliran darah.</p>
+        <p>Dampak akut: iritasi tenggorokan, batuk, sesak nafas, dan mengi. Dampak kronis: asma persisten, bronkitis kronis, pneumonia berulang, penyakit paru obstruktif kronik (PPOK/COPD), dan kanker paru. WHO memperkirakan 29% kematian akibat kanker paru terkait polusi udara luar ruangan.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">❤️</div>Sistem Kardiovaskular</div>
+      <div class="card-text">
+        <p>Penelitian epidemiologis menunjukkan hubungan kuat antara paparan polusi udara jangka panjang dengan penyakit jantung koroner, serangan jantung (infark miokard), stroke, dan hipertensi. PM2.5 yang masuk ke aliran darah memicu respons inflamasi sistemik, meningkatkan viskositas darah, memicu pembentukan plak aterosklerotik, dan mengganggu regulasi tekanan darah melalui sistem saraf otonom.</p>
+        <p>Studi NEJM (2019) menunjukkan bahwa paparan PM2.5 sebesar 5 μg/m³ di atas standar secara konsisten meningkatkan risiko kematian kardiovaskular sebesar 11%. Di Asia Tenggara, polusi udara bertanggung jawab atas sekitar 20% kematian akibat penyakit jantung dan stroke.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🧠</div>Sistem Saraf dan Neurodegeneratif</div>
+      <div class="card-text">
+        <p>Temuan terbaru menunjukkan polusi udara berdampak pada otak: PM2.5 yang masuk ke aliran darah dapat menembus sawar darah-otak (blood-brain barrier), memicu neuroinflammasi dan stres oksidatif di jaringan otak. Paparan polutan pada anak-anak dikaitkan dengan penurunan IQ, gangguan perkembangan kognitif, ADHD, dan autisme. Pada orang dewasa, paparan kronik meningkatkan risiko demensia Alzheimer dan Parkinson.</p>
+      </div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="content-card">
+        <div class="card-title"><div class="card-icon">👶</div>Ibu Hamil & Bayi</div>
+        <div class="card-text">
+          <p>Paparan polusi selama kehamilan dikaitkan dengan kelahiran prematur, berat badan lahir rendah (BBLR), keguguran, dan cacat bawaan. Bayi lahir dari ibu yang terpapar PM2.5 tinggi berisiko mengalami gangguan perkembangan paru-paru jangka panjang dan imunitas yang lebih rendah.</p>
+        </div>
+      </div>
+      <div class="content-card">
+        <div class="card-title"><div class="card-icon">🎗️</div>Kanker</div>
+        <div class="card-text">
+          <p>IARC mengklasifikasikan polusi udara luar ruangan sebagai karsinogen Grup 1 (terbukti menyebabkan kanker pada manusia). Jenis kanker yang dikaitkan: kanker paru, kanker kandung kemih, leukemia, dan kanker ginjal. PAH, benzena, dan formaldehida adalah agen karsinogenik utama.</p>
+        </div>
+      </div>
+    </div>
+
+    <!-- LINGKUNGAN -->
+    <div class="highlight-box reveal" style="margin-top:32px;margin-bottom:20px">
+      <div class="hl-title" style="color:#7EE8A2">🌿 B. DAMPAK TERHADAP LINGKUNGAN</div>
+    </div>
+
+    <div class="img-block reveal">
+      <img src="https://images.unsplash.com/photo-1569163139599-0f4517e36f51?w=900&q=80" alt="Hutan rusak hujan asam" loading="lazy">
+      <div class="img-caption">🌲 Kerusakan hutan akibat hujan asam di daerah industri</div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🌧️</div>Hujan Asam (Acid Rain)</div>
+      <div class="card-text">
+        <p>SO₂ dan NOₓ bereaksi dengan uap air di atmosfer membentuk asam sulfat (H₂SO₄) dan asam nitrat (HNO₃). Presipitasi yang mengandung asam ini dapat memiliki pH serendah 4 (bahkan lebih rendah), dibandingkan hujan normal yang bersifat sedikit asam (pH ~5,6 karena CO₂ terlarut).</p>
+        <p>Dampak hujan asam sangat luas: pengasaman danau dan sungai yang mematikan ikan dan organisme akuatik, pelarutan mineral penting dari tanah yang melemahkan pohon, kerusakan hutan (waldsterben — kematian hutan), korosi bangunan dan monumen bersejarah terutama yang terbuat dari batu kapur dan marmer, serta gangguan siklus hara ekosistem.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🌱</div>Kerusakan Vegetasi</div>
+      <div class="card-text">
+        <p>Ozon troposfer (O₃) merusak vegetasi dengan menembus stomata daun, mengoksidasi enzim dan membran sel, mengganggu fotosintesis dan respirasi. Tanaman yang sensitif terhadap ozon meliputi gandum, padi, kedelai, dan berbagai tanaman sayuran. Penurunan hasil panen global akibat ozon troposfer diestimasi mencapai 7-12% untuk tanaman pangan utama.</p>
+        <p>SO₂ dan NO₂ konsentrasi tinggi juga menyebabkan klorosis (menguningnya daun), nekrosis, dan gugur daun dini. Deposit asam melarutkan lapisan lilin pelindung daun (cuticular wax), meningkatkan kerentanan tanaman terhadap hama dan penyakit.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🐠</div>Dampak terhadap Ekosistem Perairan</div>
+      <div class="card-text">
+        <p>Pengasaman danau dan sungai akibat hujan asam mengubah keseimbangan kimia perairan, melarutkan logam berat beracun (Al, Pb, Hg) dari sedimen, membunuh plankton, ganggang, serangga air, ikan, dan amfibia. Danau "mati" akibat asam tampak jernih namun hampir tidak berisi kehidupan — fenomena ini luas terjadi di Skandinavia, Kanada, dan Amerika Serikat di era 1970-1990an sebelum regulasi emisi ketat diberlakukan.</p>
+      </div>
+    </div>
+
+    <!-- IKLIM -->
+    <div class="highlight-box reveal" style="margin-top:32px;margin-bottom:20px">
+      <div class="hl-title" style="color:#7EB8F7">🌍 C. DAMPAK TERHADAP IKLIM GLOBAL</div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🌡️</div>Efek Rumah Kaca dan Pemanasan Global</div>
+      <div class="card-text">
+        <p>Gas-gas rumah kaca (CO₂, CH₄, N₂O, HFC, dll.) memiliki kemampuan menyerap dan memancarkan kembali radiasi inframerah yang dipancarkan permukaan bumi. Dalam jumlah alami, efek rumah kaca menjaga suhu bumi pada rata-rata 15°C (tanpanya suhu rata-rata bumi hanya -18°C). Namun penumpukan GRK akibat aktivitas manusia memperkuat efek ini secara berlebihan, menyebabkan pemanasan global.</p>
+        <p>Konsentrasi CO₂ telah meningkat 50% sejak era pra-industri. Suhu rata-rata bumi telah naik 1,1°C, dan jika emisi tidak dikurangi drastis, diprediksi bisa mencapai 2-4°C pada akhir abad ini dengan konsekuensi: naiknya permukaan laut (mengancam kota pesisir termasuk Jakarta), pencairan es kutub, cuaca ekstrem yang lebih sering dan intens, serta kepunahan massal spesies.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🕳️</div>Penipisan Lapisan Ozon Stratosfer</div>
+      <div class="card-text">
+        <p>Lapisan ozon stratosfer (15-35 km di atas permukaan bumi) melindungi kehidupan dari radiasi UV-B yang berbahaya. Chlorofluorocarbon (CFC), halon, dan senyawa klor lainnya dari berbagai industri naik ke stratosfer dan mengkatalisis penguraian ozon. Satu atom klorin dapat menghancurkan ribuan molekul ozon sebelum dinonaktifkan.</p>
+        <p>Lubang ozon di atas Antartika ditemukan pada 1980an dan memuncak pada 1990an. Berkat Protokol Montreal (1987), CFC kini hampir sepenuhnya dilarang dan lapisan ozon berangsur pulih — diperkirakan pulih penuh sekitar 2066. Namun penipisan ozon yang masih ada meningkatkan risiko kanker kulit, katarak, dan kerusakan ekosistem laut.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="background:#0A0000;text-align:center;padding:16px;color:rgba(212,175,55,0.3);letter-spacing:12px;font-size:0.9rem;">✦ ✦ ✦ ✦ ✦</div>
+
+<!-- ===== SECTION 6: MEKANISME ===== -->
+<section id="mekanisme" class="section-bg-red">
+  <div class="section-wrapper">
+    <div class="section-head reveal">
+      <span class="section-num">六</span>
+      <div class="section-label">BAGIAN KEENAM</div>
+      <h2 class="section-title">Mekanisme & Proses Polusi Udara</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">⚗️</div>Mekanisme Pembentukan Smog Fotokimia</div>
+      <div class="card-text">
+        <p>Smog fotokimia adalah kabut berwarna kecoklatan yang khas di kota-kota besar tropis dan subtropis. Terbentuk melalui rangkaian reaksi kimia kompleks yang diawali oleh sinar ultraviolet:</p>
+      </div>
+    </div>
+
+    <div class="process-flow reveal">
+      <div class="process-step">
+        <div class="process-step-line">
+          <div class="process-dot">1</div>
+          <div class="process-connector"></div>
+        </div>
+        <div class="process-content">
+          <div class="process-title">Emisi NOₓ dari Kendaraan</div>
+          <div class="card-text" style="font-size:0.85rem"><p>NO dari gas buang kendaraan cepat teroksidasi menjadi NO₂ di atmosfer: 2NO + O₂ → 2NO₂. Gas NO₂ berwarna coklat kemerahan ini memberi warna khas pada smog.</p></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-line">
+          <div class="process-dot">2</div>
+          <div class="process-connector"></div>
+        </div>
+        <div class="process-content">
+          <div class="process-title">Fotolisis NO₂ oleh UV</div>
+          <div class="card-text" style="font-size:0.85rem"><p>Sinar UV memecah NO₂: NO₂ + hν → NO + O• (radikal oksigen atomik). Oksigen atomik sangat reaktif dan menyerang O₂: O• + O₂ → O₃ (ozon troposfer).</p></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-line">
+          <div class="process-dot">3</div>
+          <div class="process-connector"></div>
+        </div>
+        <div class="process-content">
+          <div class="process-title">Reaksi VOC dan Pembentukan Radikal</div>
+          <div class="card-text" style="font-size:0.85rem"><p>VOC (dari BBM tidak terbakar dan cat) bereaksi dengan radikal OH• dan ozon, membentuk radikal peroksil (ROO•) yang selanjutnya mengoksidasi NO menjadi NO₂ lagi — menciptakan siklus yang mempercepat akumulasi ozon dan membentuk senyawa organik nitrogen berbahaya (PAN).</p></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-line">
+          <div class="process-dot">4</div>
+          <div class="process-connector"></div>
+        </div>
+        <div class="process-content">
+          <div class="process-title">Pembentukan PAN dan Aerosol Sekunder</div>
+          <div class="card-text" style="font-size:0.85rem"><p>Peroksiasil Nitrat (PAN) terbentuk dari reaksi radikal peroksil dengan NO₂. PAN sangat iritan terhadap mata dan paru-paru. Produk oksidasi VOC yang berbentuk padat/cair mengkondensasi menjadi aerosol organik sekunder (SOA), menambah beban PM2.5.</p></div>
+        </div>
+      </div>
+      <div class="process-step">
+        <div class="process-step-line">
+          <div class="process-dot">5</div>
+        </div>
+        <div class="process-content">
+          <div class="process-title">Terbentuknya Kabut Smog</div>
+          <div class="card-text" style="font-size:0.85rem"><p>Akumulasi O₃, NO₂, PAN, SOA, dan partikel tersuspensi dalam kondisi inverssi suhu (udara panas terperangkap di atas udara dingin) membentuk kabut smog fotokimia yang tebal, mengurangi jarak pandang dan sangat berbahaya bagi kesehatan.</p></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="content-card reveal" style="margin-top:20px">
+      <div class="card-title"><div class="card-icon">🧬</div>Mekanisme PM2.5 Merusak Tubuh</div>
+      <div class="card-text">
+        <p><strong style="color:var(--gold)">Tahap 1 — Inhalasi:</strong> PM2.5 terhirup melalui mulut/hidung. Partikel ≤2.5 μm melewati saluran pernapasan atas karena terlalu kecil untuk diperangkap mukus dan silia.</p>
+        <p><strong style="color:var(--gold)">Tahap 2 — Deposisi Alveolar:</strong> Partikel halus mengendap di alveolus (kantong udara paru-paru) melalui difusi. Partikel ultrafine (<100 nm) dapat langsung menembus dinding alveolus masuk ke aliran darah kapiler.</p>
+        <p><strong style="color:var(--gold)">Tahap 3 — Respons Inflamasi:</strong> Makrofag alveolar mencoba menelan partikel (fagositosis), memicu pelepasan sitokin pro-inflamasi (IL-6, TNF-α, IL-1β) dan reactive oxygen species (ROS). Respons inflamasi lokal ini bisa menjadi sistemik jika partikel masuk sirkulasi.</p>
+        <p><strong style="color:var(--gold)">Tahap 4 — Kerusakan Sistemik:</strong> PM2.5 dalam darah mencapai jantung, otak, hati, dan ginjal. Di pembuluh darah, memicu disfungsi endotel, aterosklerosis, dan gangguan pembekuan darah. Di otak, melewati blood-brain barrier memicu neuroinflammasi.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">💧</div>Mekanisme Pembentukan Hujan Asam</div>
+      <div class="card-text">
+        <p><strong style="color:var(--gold)">Emisi:</strong> Pembakaran batubara dan minyak menghasilkan SO₂; pembakaran suhu tinggi menghasilkan NOₓ.</p>
+        <p><strong style="color:var(--gold)">Oksidasi:</strong> SO₂ teroksidasi di udara menjadi SO₃: 2SO₂ + O₂ → 2SO₃. NOₓ teroksidasi menjadi NO₂ lalu NO₃.</p>
+        <p><strong style="color:var(--gold)">Pelarutan:</strong> SO₃ + H₂O → H₂SO₄ (asam sulfat); NO₂ + OH• → HNO₃ (asam nitrat). Kedua asam ini larut dalam tetes awan dan presipitasi.</p>
+        <p><strong style="color:var(--gold)">Deposisi:</strong> Hujan asam (wet deposition) dengan pH 4-5 turun ke permukaan. Dry deposition: partikel sulfat dan nitrat mengendap langsung pada permukaan tanaman dan bangunan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="background:#000;text-align:center;padding:16px;color:rgba(212,175,55,0.3);letter-spacing:12px;font-size:0.9rem;">⟐ ⟐ ⟐ ⟐ ⟐</div>
+
+<!-- ===== SECTION 7: KASUS NYATA ===== -->
+<section id="kasus" class="section-bg-dark">
+  <div class="section-wrapper">
+    <div class="section-head reveal">
+      <span class="section-num">七</span>
+      <div class="section-label">BAGIAN KETUJUH</div>
+      <h2 class="section-title">Contoh Kasus Nyata</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🏙️</div>1. Great Smog London 1952</div>
+      <div class="card-text">
+        <p>Peristiwa paling terkenal dalam sejarah polusi udara terjadi di London pada 5-9 Desember 1952. Perpaduan kabut alami (fog) dengan asap tebal dari pembakaran batubara oleh rumah tangga dan industri, diperparah oleh inverssi suhu yang memerangkap polutan di dekat permukaan, menciptakan kabut beracun yang sangat pekat hingga jarak pandang kurang dari satu meter.</p>
+        <p>Dalam 4 hari, diperkirakan 4.000 orang meninggal langsung dan 8.000-12.000 orang meninggal dalam beberapa minggu setelahnya akibat penyakit pernapasan. Total korban jangka panjang diestimasi 12.000-15.000 jiwa. Peristiwa ini mendorong Inggris mengeluarkan Clean Air Act 1956 — undang-undang pengendalian polusi udara pertama di dunia.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🇨🇳</div>2. Krisis Polusi Udara Beijing, Tiongkok</div>
+      <div class="card-text">
+        <p>Beijing dan kota-kota di Dataran Tiongkok Utara mengalami krisis polusi udara parah selama 2000-2015an, dengan AQI sering mencapai 500+ (kategori "Berbahaya"). Kombinasi emisi industri berat, kendaraan, dan pembangkit batubara dalam kondisi geografis dan meteorologis yang tidak menguntungkan menciptakan smog yang dikenal sebagai "airpocalypse".</p>
+        <p>Sebagai respons, Tiongkok menginvestasikan triliunan yuan dalam program "War on Pollution": menutup pabrik batu bara, memperketat standar emisi kendaraan, mengalihkan pembangkit ke gas alam, dan mempercepat adopsi kendaraan listrik (EV). Hasilnya dramatis: PM2.5 Beijing turun 44% antara 2013-2020. Tiongkok kini menjadi negara terbesar dalam kapasitas energi terbarukan — ironi yang menarik dari polutan terbesar menjadi pemimpin solusi.</p>
+      </div>
+    </div>
+
+    <div class="img-block reveal">
+      <img src="https://images.unsplash.com/photo-1564514420-9f55c32a1eb5?w=900&q=80" alt="Polusi kota Asia" loading="lazy">
+      <div class="img-caption">🌆 Skyline kota besar Asia yang terselimuti kabut polusi</div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🔥</div>3. Karhutla Indonesia 2015 — Bencana Asap Terparah</div>
+      <div class="card-text">
+        <p>Tahun 2015 menjadi tahun terburuk karhutla di Indonesia: 2,6 juta hektar hutan dan lahan terbakar selama September-Oktober, dipicu El Niño yang mengakibatkan kekeringan ekstrem dan memicu pembakaran lahan gambut yang sulit dipadamkan karena terbakar di lapisan dalam tanah.</p>
+        <p>Asap tebal menutupi Sumatera, Kalimantan, dan menyebar ke Malaysia, Singapura, Brunei, Thailand, hingga Filipina. Konsentrasi PM2.5 di Palangkaraya, Kalimantan Tengah mencapai 2000+ μg/m³ (400x standar WHO). Lebih dari 500.000 orang menderita ISPA. Kerugian ekonomi diperkirakan Rp 221 triliun. Emisi CO₂ dari karhutla Indonesia 2015 setara dengan emisi tahunan Jerman.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🏭</div>4. Bhopal India 1984 — Polusi Industri Terparah</div>
+      <div class="card-text">
+        <p>Tragedi Bhopal adalah bencana industri terburuk dalam sejarah. Pada malam 2-3 Desember 1984, kebocoran gas metil isosianat (MIC) dari pabrik pestisida Union Carbide membunuh langsung sekitar 3.800 orang dan menyebabkan kebutaan, kerusakan paru permanen, dan gangguan neurologis pada 200.000-500.000 orang lebih. Hingga kini, kontaminasi tanah dan air tanah di kawasan pabrik masih berlangsung, memengaruhi generasi berikutnya. Tragedi ini menjadi titik balik regulasi industri kimia global.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🇮🇩</div>5. Jakarta — Kota dengan Polusi Udara Tertinggi di Asia Tenggara</div>
+      <div class="card-text">
+        <p>Jakarta secara konsisten menempati peringkat kota berpolusi terparah di Asia Tenggara dan sering masuk 10 besar global. Konsentrasi PM2.5 tahunan Jakarta (~30-40 μg/m³) 6-8 kali di atas standar WHO. Tiga penyebab utama: PLTU Batubara di ring Jabodetabek dan Banten, 22+ juta kendaraan bermotor di Jabodetabek, dan pembakaran sampah terbuka.</p>
+        <p>Studi terbaru (2023) menghitung bahwa polusi udara memangkas harapan hidup rata-rata warga Jakarta sebesar 5-7 tahun. Kasus asma dan ISPA di Jakarta secara konsisten lebih tinggi dibanding kota lain Indonesia. Pemprov DKI Jakarta kini mengembangkan armada bus listrik TransJakarta dan memperluas jalur sepeda untuk menekan emisi.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="background:#0A0000;text-align:center;padding:16px;color:rgba(212,175,55,0.3);letter-spacing:12px;font-size:0.9rem;">✦ ✦ ✦ ✦ ✦</div>
+
+<!-- ===== SECTION 8: UPAYA ===== -->
+<section id="upaya" class="section-bg-mid">
+  <div class="section-wrapper">
+    <div class="section-head reveal">
+      <span class="section-num">八</span>
+      <div class="section-label">BAGIAN KEDELAPAN</div>
+      <h2 class="section-title">Upaya Penanggulangan Polusi Udara</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="grid-2 reveal">
+      <div class="img-block">
+        <img src="https://images.unsplash.com/photo-1558618666-fcd25c85cd64?w=700&q=80" alt="Kendaraan listrik" loading="lazy">
+        <div class="img-caption">⚡ Kendaraan listrik jadi solusi utama emisi transportasi</div>
+      </div>
+      <div class="img-block">
+        <img src="https://images.unsplash.com/photo-1473341304170-971dccb5ac1e?w=700&q=80" alt="Panel surya energi terbarukan" loading="lazy">
+        <div class="img-caption">☀️ Energi terbarukan menggantikan bahan bakar fosil</div>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">⚡</div>A. Transisi Energi Terbarukan</div>
+      <div class="card-text">
+        <p>Penggantian pembangkit listrik berbahan bakar fosil dengan energi terbarukan (surya, angin, air, panas bumi) adalah strategi paling fundamental untuk mengurangi emisi SO₂, NOₓ, dan CO₂. Indonesia memiliki potensi energi surya ~207 GWp, angin ~155 GWp, panas bumi ~24 GW, dan mini-hidro ~75 GW — namun baru ~10% dari potensi ini yang dimanfaatkan.</p>
+        <p>Dalam Rencana Umum Ketenagalistrikan Nasional (RUKN), Indonesia berkomitmen mencapai 23% bauran energi terbarukan pada 2025 dan 31% pada 2030. Namun transisi ini membutuhkan investasi besar, reformasi kebijakan, dan penghapusan subsidi bahan bakar fosil secara bertahap.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🚇</div>B. Transformasi Sistem Transportasi</div>
+      <div class="card-text">
+        <p>Percepatan elektrifikasi transportasi: subsidi kendaraan listrik, pembangunan infrastruktur pengisian (charging station), konversi armada angkutan umum ke listrik. Indonesia telah mewajibkan penggunaan bus listrik untuk armada baru TransJakarta dan kereta MRT-LRT berbasis listrik.</p>
+        <p>Penguatan transportasi publik massif mengurangi kebutuhan kendaraan pribadi. Perluasan jaringan MRT, LRT, BRT (Bus Rapid Transit), dan jalur sepeda di kota-kota besar. Penerapan Zone Emission Standards (ZES) di kawasan tertentu yang melarang kendaraan berbahan bakar fosil lama. Peningkatan kualitas bahan bakar: penerapan standar Euro 4/6 untuk kendaraan baru mengurangi emisi PM hingga 90% dibanding Euro 2.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🏭</div>C. Regulasi Industri dan Teknologi Kontrol Emisi</div>
+      <div class="card-text">
+        <p>Standar emisi ketat untuk industri dan pembangkit listrik, diperkuat dengan sistem pemantauan emisi kontinu (CEMS) yang terhubung langsung ke regulator. Teknologi kontrol emisi industri: filter elektrostatik (ESP) untuk partikulat, scrubber basah untuk SO₂, catalytic reduction (SCR) untuk NOₓ, dan absorber karbon untuk CO₂ (Carbon Capture and Storage).</p>
+        <p>Penetapan harga karbon melalui pajak karbon dan sistem cap-and-trade mendorong industri berinvestasi dalam teknologi bersih. Indonesia mulai menerapkan Nilai Ekonomi Karbon (NEK) melalui Perpres No. 98 Tahun 2021.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🌳</div>D. Penghijauan dan Pemulihan Ekosistem</div>
+      <div class="card-text">
+        <p>Hutan adalah "paru-paru" bumi yang menyerap CO₂ dan menghasilkan O₂. Program penanaman pohon masif (reforestasi, afforestasi, penghijauan kota) meningkatkan kapasitas serapan karbon sekaligus mengurangi efek urban heat island yang memperparah pembentukan smog fotokimia.</p>
+        <p>Urban greenery: taman kota, atap hijau (green roof), dinding hijau (green wall), dan pohon peneduh jalan terbukti mengurangi konsentrasi PM2.5 di lingkungan perkotaan dan memberikan manfaat psikologis bagi warga. Pemulihan lahan gambut di Kalimantan dan Sumatera sangat penting untuk mencegah karhutla berulang.</p>
+      </div>
+    </div>
+
+    <div class="img-block reveal">
+      <img src="https://images.unsplash.com/photo-1441974231531-c6227db76b6e?w=900&q=80" alt="Hutan tropis" loading="lazy">
+      <div class="img-caption">🌿 Hutan hujan tropis — ekosistem penyerap karbon terbesar di dunia</div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">📜</div>E. Regulasi dan Kebijakan</div>
+      <div class="card-text">
+        <p><strong style="color:var(--gold)">Level Internasional:</strong> Protokol Kyoto (1997) dan Perjanjian Paris (2015) mewajibkan negara-negara mengurangi emisi GRK. Protokol Montreal (1987) berhasil memulihkan lapisan ozon dengan menghapus CFC. Tujuan Pembangunan Berkelanjutan (SDGs) PBB memasukkan kualitas udara dalam SDG 3 (Kesehatan) dan SDG 11 (Kota Berkelanjutan).</p>
+        <p><strong style="color:var(--gold)">Level Nasional Indonesia:</strong> UU Lingkungan Hidup No. 32/2009, PP No. 41/1999 tentang pengendalian pencemaran udara, Peraturan Menteri LHK tentang baku mutu emisi, dan National Determined Contribution (NDC) Indonesia berkomitmen mengurangi emisi GRK 29% mandiri dan 41% dengan dukungan internasional pada 2030.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🔬</div>F. Inovasi Teknologi Masa Depan</div>
+      <div class="card-text">
+        <p><strong style="color:var(--gold)">Carbon Capture Utilization and Storage (CCUS):</strong> Teknologi menangkap CO₂ dari cerobong industri dan menggunakannya atau menyimpannya di bawah tanah. Masih mahal namun berkembang pesat.</p>
+        <p><strong style="color:var(--gold)">Bahan Bakar Hidrogen Hijau:</strong> H₂ yang diproduksi dari elektrolisis air menggunakan energi terbarukan menghasilkan nol emisi saat digunakan — potensial untuk industri berat dan transportasi jarak jauh.</p>
+        <p><strong style="color:var(--gold)">Direct Air Capture (DAC):</strong> Mesin yang secara aktif menyedot CO₂ dari udara ambien — masih sangat mahal namun sudah mulai beroperasi skala komersial kecil di Islandia (CarbFix) dan Amerika Serikat.</p>
+        <p><strong style="color:var(--gold)">Smart City & AI Monitoring:</strong> Jaringan sensor IoT untuk pemantauan kualitas udara real-time, AI untuk memprediksi polusi dan mengoptimalkan sistem transportasi, serta big data analytics untuk pengambilan kebijakan berbasis data.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="background:#000;text-align:center;padding:16px;color:rgba(212,175,55,0.3);letter-spacing:12px;font-size:0.9rem;">龍 龍 龍 龍 龍</div>
+
+<!-- ===== SECTION 9: PERAN PELAJAR ===== -->
+<section id="pelajar" class="section-bg-dark">
+  <div class="section-wrapper">
+    <div class="section-head reveal">
+      <span class="section-num">九</span>
+      <div class="section-label">BAGIAN KESEMBILAN</div>
+      <h2 class="section-title">Peran Pelajar dalam Mengatasi Polusi Udara</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="highlight-box reveal">
+      <div class="hl-title">🎓 Generasi Muda sebagai Agen Perubahan</div>
+      <div class="card-text">
+        <p>Pelajar bukan sekadar objek pendidikan — mereka adalah agen perubahan yang paling kuat. Generasi yang memahami sains di balik polusi udara dan termotivasi untuk bertindak memiliki potensi luar biasa untuk mendorong perubahan sistemik, baik melalui tindakan pribadi, advokasi, maupun inovasi ilmiah di masa depan.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🚲</div>A. Tindakan Langsung di Kehidupan Sehari-hari</div>
+      <div class="card-text">
+        <p><strong style="color:var(--gold)">Transportasi Ramah Lingkungan:</strong> Berjalan kaki, bersepeda, atau menggunakan kendaraan umum alih-alih kendaraan pribadi berbahan bakar fosil. Setiap perjalanan 10 km dengan sepeda menghemat ~2 kg CO₂ dibanding berkendara mobil. Mendorong orang tua untuk mempertimbangkan kendaraan listrik atau hibrida.</p>
+        <p><strong style="color:var(--gold)">Hemat Energi:</strong> Matikan lampu, AC, dan elektronik saat tidak digunakan. Pilih peralatan berlabel efisiensi energi tinggi. Gunakan lampu LED yang menggunakan 75% lebih sedikit energi dari lampu pijar. Manfaatkan cahaya alami dan ventilasi udara alami.</p>
+        <p><strong style="color:var(--gold)">Kurangi, Gunakan Kembali, Daur Ulang:</strong> Pembuangan dan pembakaran sampah berkontribusi pada polusi udara. Pisahkan sampah organik dan anorganik. Buat kompos dari sisa makanan. Kurangi penggunaan plastik sekali pakai yang sulit terurai.</p>
+        <p><strong style="color:var(--gold)">Pola Makan Berkelanjutan:</strong> Mengurangi konsumsi daging merah (produksi daging sapi menghasilkan emisi GRK yang besar melalui fermentasi enteric dan kotoran ternak). Pilih produk lokal yang mengurangi emisi transportasi makanan.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">📢</div>B. Advokasi dan Edukasi</div>
+      <div class="card-text">
+        <p><strong style="color:var(--gold)">Edukasi Komunitas:</strong> Bagikan pengetahuan tentang polusi udara dan dampaknya kepada keluarga, teman, dan komunitas melalui percakapan langsung, media sosial, atau presentasi. Informasi yang akurat dan menarik dapat mengubah perilaku kolektif.</p>
+        <p><strong style="color:var(--gold)">Kampanye Digital:</strong> Manfaatkan platform media sosial untuk menyebarkan konten edukatif tentang polusi udara dan solusinya. Ikuti dan dukung kampanye lingkungan yang relevan. Pantau dan bagikan data kualitas udara real-time dari aplikasi seperti IQAir, BMKG, atau BreezoMeter.</p>
+        <p><strong style="color:var(--gold)">Advokasi Kebijakan:</strong> Tulis surat kepada pejabat publik tentang pentingnya kebijakan udara bersih. Ikuti forum atau musyawarah karang taruna/desa untuk menyuarakan isu lingkungan. Dukung partai dan calon pemimpin yang berkomitmen pada kebijakan lingkungan yang kuat.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">🌱</div>C. Aksi Hijau di Sekolah dan Komunitas</div>
+      <div class="card-text">
+        <p><strong style="color:var(--gold)">Program Penghijauan:</strong> Inisiasi program penanaman pohon di lingkungan sekolah, desa, atau kota. Satu pohon dewasa menyerap 21 kg CO₂ per tahun dan menghasilkan O₂ untuk 2 orang bernapas. Buat taman vertikal atau atap hijau di sekolah jika memungkinkan.</p>
+        <p><strong style="color:var(--gold)">Eco-Club:</strong> Bentuk atau bergabung dengan kelompok pecinta lingkungan di sekolah. Organisasi kampanye bebas plastik, bank sampah, daur ulang kertas, dan pemantauan kualitas udara di sekitar sekolah menggunakan sensor sederhana.</p>
+        <p><strong style="color:var(--gold)">Proyek Sains Lingkungan:</strong> Lakukan proyek penelitian sederhana: pantau kualitas udara di sekitar sekolah sebelum dan sesudah jam sibuk kendaraan, dokumentasikan kondisi vegetasi di area industri vs residensial, atau rancang filter udara sederhana menggunakan arang aktif untuk ruangan kecil.</p>
+      </div>
+    </div>
+
+    <div class="content-card reveal">
+      <div class="card-title"><div class="card-icon">💡</div>D. Inovasi untuk Masa Depan</div>
+      <div class="card-text">
+        <p>Pelajar hari ini adalah ilmuwan, insinyur, pengusaha, dan pemimpin masa depan yang akan mengembangkan solusi teknologi untuk polusi udara. Bidang-bidang yang menjanjikan: material baru untuk filter udara ultra-efisien, bioreaktor alga yang menyerap CO₂, desain kota berbasis alam (nature-based solutions), teknologi pengolahan limbah industri tanpa emisi, dan kebijakan publik berbasis data sains.</p>
+        <p>Beberapa inovasi mengagumkan sudah dikembangkan oleh anak muda: Boyan Slat (18 tahun) merancang sistem pembersih sampah laut; berbagai startup teknologi dipimpin pemuda di bidang energi bersih dan pemantauan lingkungan. Indonesia pun membutuhkan lebih banyak inovator muda di bidang lingkungan.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="background:#0A0000;text-align:center;padding:16px;color:rgba(212,175,55,0.3);letter-spacing:12px;font-size:0.9rem;">✦ ✦ ✦ ✦ ✦</div>
+
+<!-- ===== SECTION 10: KESIMPULAN ===== -->
+<section style="background:linear-gradient(135deg, #1A0000 0%, #0A0000 100%);">
+  <div class="section-wrapper">
+    <div class="section-head reveal">
+      <span class="section-num">十</span>
+      <div class="section-label">KESIMPULAN</div>
+      <h2 class="section-title">Rangkuman Materi Polusi Udara</h2>
+      <div class="gold-line"></div>
+    </div>
+
+    <div class="content-card reveal" style="border-color:rgba(212,175,55,0.4);background:rgba(212,175,55,0.05)">
+      <div class="card-text" style="line-height:2">
+        <p>Polusi udara adalah salah satu ancaman lingkungan dan kesehatan terbesar yang dihadapi umat manusia di abad ke-21. Dipicu oleh aktivitas industri, transportasi, pertanian, dan deforestasi yang masif sejak Revolusi Industri, polusi udara kini berdampak pada hampir setiap sudut planet ini.</p>
+        <p>Polutan utama — PM2.5, NOₓ, SO₂, CO, ozon troposfer, VOC, logam berat, dan gas rumah kaca — bekerja melalui mekanisme biologis dan kimia yang kompleks untuk merusak kesehatan manusia, ekosistem, dan sistem iklim bumi. Dari kanker paru hingga pengasaman samudra, dari kematian anak dini hingga kepunahan spesies, skala dampaknya sungguh mengerikan.</p>
+        <p>Namun harapan ada. Teknologi energi terbarukan telah berkembang pesat dan menjadi semakin murah. Kendaraan listrik memasuki arus utama. Kesadaran global meningkat. Regulasi semakin ketat. Dan yang terpenting: individu, termasuk pelajar SMA seperti kita, memiliki kekuatan nyata untuk mendorong perubahan — baik melalui pilihan hidup sehari-hari, advokasi, maupun inovasi ilmiah di masa depan.</p>
+        <p style="color:var(--gold);font-style:italic">Udara bersih bukan kemewahan — ia adalah hak asasi setiap makhluk hidup di bumi.</p>
+      </div>
+    </div>
+
+    <div class="grid-3 reveal">
+      <div class="stat-card">
+        <span class="stat-num">10</span>
+        <div class="stat-label">bagian materi yang dipelajari</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">8+</span>
+        <div class="stat-label">jenis polutan udara utama</div>
+      </div>
+      <div class="stat-card">
+        <span class="stat-num">∞</span>
+        <div class="stat-label">potensi solusi yang bisa kita kembangkan</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="background:#000;text-align:center;padding:16px;color:rgba(212,175,55,0.3);letter-spacing:12px;font-size:0.9rem;">龍 龍 龍 龍 龍</div>
+
+<!-- ===== QUIZ ===== -->
+<section id="quiz" class="section-bg-dark">
+  <div class="section-wrapper">
+    <div class="section-head reveal">
+      <div class="section-label">✦ UJI PEMAHAMANMU ✦</div>
+      <h2 class="section-title">Quiz Polusi Udara</h2>
+      <div class="gold-line"></div>
+      <p style="color:rgba(255,248,231,0.6);font-size:0.85rem;margin-top:8px">Jawab semua soal lalu klik Cek Jawaban</p>
+    </div>
+
+    <!-- Q1 -->
+    <div class="quiz-container reveal" id="q1">
+      <span class="quiz-num">SOAL 01 / 10</span>
+      <div class="quiz-question">Apakah yang dimaksud dengan polutan sekunder dalam konteks polusi udara?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-q="1" data-v="A" onclick="selectOpt(this)"><span class="opt-letter">A</span>Zat pencemar yang langsung dilepaskan dari sumbernya ke atmosfer</div>
+        <div class="quiz-opt" data-q="1" data-v="B" onclick="selectOpt(this)"><span class="opt-letter">B</span>Zat pencemar yang terbentuk melalui reaksi kimia/fotokimia di atmosfer</div>
+        <div class="quiz-opt" data-q="1" data-v="C" onclick="selectOpt(this)"><span class="opt-letter">C</span>Zat pencemar dari sumber alami seperti gunung berapi</div>
+        <div class="quiz-opt" data-q="1" data-v="D" onclick="selectOpt(this)"><span class="opt-letter">D</span>Zat pencemar yang berasal dari dalam ruangan</div>
+      </div>
+      <div class="quiz-feedback" id="fb1"></div>
+    </div>
+
+    <!-- Q2 -->
+    <div class="quiz-container reveal" id="q2">
+      <span class="quiz-num">SOAL 02 / 10</span>
+      <div class="quiz-question">Mengapa PM2.5 dianggap lebih berbahaya dibandingkan PM10?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-q="2" data-v="A" onclick="selectOpt(this)"><span class="opt-letter">A</span>Karena PM2.5 lebih berat sehingga mengendap lebih cepat di paru</div>
+        <div class="quiz-opt" data-q="2" data-v="B" onclick="selectOpt(this)"><span class="opt-letter">B</span>Karena ukurannya yang sangat kecil memungkinkannya menembus alveolus dan masuk ke darah</div>
+        <div class="quiz-opt" data-q="2" data-v="C" onclick="selectOpt(this)"><span class="opt-letter">C</span>Karena PM2.5 hanya berasal dari asap rokok yang berbahaya</div>
+        <div class="quiz-opt" data-q="2" data-v="D" onclick="selectOpt(this)"><span class="opt-letter">D</span>Karena PM2.5 berwarna gelap sehingga menghalangi sinar matahari</div>
+      </div>
+      <div class="quiz-feedback" id="fb2"></div>
+    </div>
+
+    <!-- Q3 -->
+    <div class="quiz-container reveal" id="q3">
+      <span class="quiz-num">SOAL 03 / 10</span>
+      <div class="quiz-question">Hujan asam terbentuk terutama karena adanya reaksi gas apa dengan uap air di atmosfer?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-q="3" data-v="A" onclick="selectOpt(this)"><span class="opt-letter">A</span>CO₂ dan CH₄</div>
+        <div class="quiz-opt" data-q="3" data-v="B" onclick="selectOpt(this)"><span class="opt-letter">B</span>SO₂ dan NOₓ</div>
+        <div class="quiz-opt" data-q="3" data-v="C" onclick="selectOpt(this)"><span class="opt-letter">C</span>O₃ dan CO</div>
+        <div class="quiz-opt" data-q="3" data-v="D" onclick="selectOpt(this)"><span class="opt-letter">D</span>N₂ dan O₂</div>
+      </div>
+      <div class="quiz-feedback" id="fb3"></div>
+    </div>
+
+    <!-- Q4 -->
+    <div class="quiz-container reveal" id="q4">
+      <span class="quiz-num">SOAL 04 / 10</span>
+      <div class="quiz-question">Karbon monoksida (CO) berbahaya karena...</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-q="4" data-v="A" onclick="selectOpt(this)"><span class="opt-letter">A</span>Baunya yang sangat menyengat dan langsung menyebabkan mual</div>
+        <div class="quiz-opt" data-q="4" data-v="B" onclick="selectOpt(this)"><span class="opt-letter">B</span>Warnanya yang gelap sehingga mengurangi jarak pandang</div>
+        <div class="quiz-opt" data-q="4" data-v="C" onclick="selectOpt(this)"><span class="opt-letter">C</span>Berikatan dengan hemoglobin 200x lebih kuat dari O₂ sehingga menghalangi pengangkutan oksigen</div>
+        <div class="quiz-opt" data-q="4" data-v="D" onclick="selectOpt(this)"><span class="opt-letter">D</span>Menyebabkan hujan asam yang merusak ekosistem</div>
+      </div>
+      <div class="quiz-feedback" id="fb4"></div>
+    </div>
+
+    <!-- Q5 -->
+    <div class="quiz-container reveal" id="q5">
+      <span class="quiz-num">SOAL 05 / 10</span>
+      <div class="quiz-question">Smog fotokimia terbentuk dari reaksi antara...</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-q="5" data-v="A" onclick="selectOpt(this)"><span class="opt-letter">A</span>CO₂ dan uap air di bawah sinar matahari</div>
+        <div class="quiz-opt" data-q="5" data-v="B" onclick="selectOpt(this)"><span class="opt-letter">B</span>NOₓ dan VOC di bawah sinar ultraviolet matahari</div>
+        <div class="quiz-opt" data-q="5" data-v="C" onclick="selectOpt(this)"><span class="opt-letter">C</span>SO₂ dan debu mineral di malam hari</div>
+        <div class="quiz-opt" data-q="5" data-v="D" onclick="selectOpt(this)"><span class="opt-letter">D</span>CH₄ dan N₂O dari lahan pertanian</div>
+      </div>
+      <div class="quiz-feedback" id="fb5"></div>
+    </div>
+
+    <!-- Q6 -->
+    <div class="quiz-container reveal" id="q6">
+      <span class="quiz-num">SOAL 06 / 10</span>
+      <div class="quiz-question">Kebakaran hutan dan lahan gambut di Indonesia tahun 2015 menyebabkan...</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-q="6" data-v="A" onclick="selectOpt(this)"><span class="opt-letter">A</span>Penurunan suhu global yang signifikan</div>
+        <div class="quiz-opt" data-q="6" data-v="B" onclick="selectOpt(this)"><span class="opt-letter">B</span>PM2.5 di Palangkaraya mencapai 2000+ μg/m³, 500.000 orang menderita ISPA</div>
+        <div class="quiz-opt" data-q="6" data-v="C" onclick="selectOpt(this)"><span class="opt-letter">C</span>Hanya berdampak lokal di sekitar titik api, tidak menyebar ke negara lain</div>
+        <div class="quiz-opt" data-q="6" data-v="D" onclick="selectOpt(this)"><span class="opt-letter">D</span>Perbaikan kualitas udara karena hutan terbakar menghasilkan oksigen lebih banyak</div>
+      </div>
+      <div class="quiz-feedback" id="fb6"></div>
+    </div>
+
+    <!-- Q7 -->
+    <div class="quiz-container reveal" id="q7">
+      <span class="quiz-num">SOAL 07 / 10</span>
+      <div class="quiz-question">Protokol internasional manakah yang berhasil memulihkan lapisan ozon stratosfer?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-q="7" data-v="A" onclick="selectOpt(this)"><span class="opt-letter">A</span>Protokol Kyoto (1997)</div>
+        <div class="quiz-opt" data-q="7" data-v="B" onclick="selectOpt(this)"><span class="opt-letter">B</span>Perjanjian Paris (2015)</div>
+        <div class="quiz-opt" data-q="7" data-v="C" onclick="selectOpt(this)"><span class="opt-letter">C</span>Protokol Montreal (1987)</div>
+        <div class="quiz-opt" data-q="7" data-v="D" onclick="selectOpt(this)"><span class="opt-letter">D</span>Konvensi Stockholm (2001)</div>
+      </div>
+      <div class="quiz-feedback" id="fb7"></div>
+    </div>
+
+    <!-- Q8 -->
+    <div class="quiz-container reveal" id="q8">
+      <span class="quiz-num">SOAL 08 / 10</span>
+      <div class="quiz-question">Gas rumah kaca manakah yang mempunyai potensi pemanasan global (GWP) 298 kali lebih besar dari CO₂?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-q="8" data-v="A" onclick="selectOpt(this)"><span class="opt-letter">A</span>Metan (CH₄)</div>
+        <div class="quiz-opt" data-q="8" data-v="B" onclick="selectOpt(this)"><span class="opt-letter">B</span>Dinitrogen oksida (N₂O)</div>
+        <div class="quiz-opt" data-q="8" data-v="C" onclick="selectOpt(this)"><span class="opt-letter">C</span>Ozon (O₃)</div>
+        <div class="quiz-opt" data-q="8" data-v="D" onclick="selectOpt(this)"><span class="opt-letter">D</span>Karbon dioksida (CO₂)</div>
+      </div>
+      <div class="quiz-feedback" id="fb8"></div>
+    </div>
+
+    <!-- Q9 -->
+    <div class="quiz-container reveal" id="q9">
+      <span class="quiz-num">SOAL 09 / 10</span>
+      <div class="quiz-question">Apa yang dimaksud dengan "temperature inversion" yang memperparah polusi udara perkotaan?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-q="9" data-v="A" onclick="selectOpt(this)"><span class="opt-letter">A</span>Kondisi di mana suhu meningkat drastis akibat polusi, menyebabkan kebakaran</div>
+        <div class="quiz-opt" data-q="9" data-v="B" onclick="selectOpt(this)"><span class="opt-letter">B</span>Lapisan udara panas di atas udara dingin yang memerangkap polutan di dekat permukaan</div>
+        <div class="quiz-opt" data-q="9" data-v="C" onclick="selectOpt(this)"><span class="opt-letter">C</span>Penurunan suhu mendadak yang menyebabkan kabut es</div>
+        <div class="quiz-opt" data-q="9" data-v="D" onclick="selectOpt(this)"><span class="opt-letter">D</span>Rotasi angin yang menyebarkan polutan ke seluruh kota</div>
+      </div>
+      <div class="quiz-feedback" id="fb9"></div>
+    </div>
+
+    <!-- Q10 -->
+    <div class="quiz-container reveal" id="q10">
+      <span class="quiz-num">SOAL 10 / 10</span>
+      <div class="quiz-question">Sebagai pelajar, tindakan manakah yang paling langsung mengurangi emisi gas polutan dari transportasi?</div>
+      <div class="quiz-options">
+        <div class="quiz-opt" data-q="10" data-v="A" onclick="selectOpt(this)"><span class="opt-letter">A</span>Menggunakan sepeda atau kendaraan umum alih-alih kendaraan pribadi berbahan bakar fosil</div>
+        <div class="quiz-opt" data-q="10" data-v="B" onclick="selectOpt(this)"><span class="opt-letter">B</span>Menanam pohon di halaman rumah saja</div>
+        <div class="quiz-opt" data-q="10" data-v="C" onclick="selectOpt(this)"><span class="opt-letter">C</span>Tidak makan daging selama seminggu sekali</div>
+        <div class="quiz-opt" data-q="10" data-v="D" onclick="selectOpt(this)"><span class="opt-letter">D</span>Membagikan foto di media sosial tentang polusi</div>
+      </div>
+      <div class="quiz-feedback" id="fb10"></div>
+    </div>
+
+    <button class="quiz-submit reveal" onclick="checkQuiz()">✦ CEK JAWABAN ✦</button>
+
+    <div class="quiz-score-box" id="scoreBox">
+      <div style="font-family:'Ma Shan Zheng',cursive;font-size:2rem;color:var(--gold);margin-bottom:8px">🐉 结果 🐉</div>
+      <span class="score-num" id="scoreNum">0/10</span>
+      <div style="font-size:1rem;color:rgba(255,248,231,0.7);margin:8px 0" id="scoreMsg"></div>
+      <div style="margin-top:20px">
+        <button onclick="resetQuiz()" style="background:rgba(212,175,55,0.2);border:1px solid var(--gold);color:var(--gold);padding:10px 24px;border-radius:8px;cursor:pointer;font-family:Montserrat,sans-serif;font-size:0.8rem;letter-spacing:1px">COBA LAGI</button>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- DIVIDER -->
+<div style="background:#000;text-align:center;padding:16px;color:rgba(212,175,55,0.3);letter-spacing:12px;font-size:0.9rem;">⟐ ⟐ ⟐ ⟐ ⟐</div>
+
+<!-- ===== ANGGOTA ===== -->
+<section id="anggota" style="background:linear-gradient(135deg,#0D0000 0%,#1A0000 100%)">
+  <div class="section-wrapper">
+    <div class="section-head reveal">
+      <div class="section-label">✦ TEAM ✦</div>
+      <h2 class="section-title">Anggota Kelompok DRACIN</h2>
+      <div class="gold-line"></div>
+      <p style="color:rgba(255,248,231,0.5);font-size:0.82rem;margin-top:4px">Biology X-F · SMA · Materi Polusi Udara</p>
+    </div>
+
+    <div class="grid-2 reveal" style="gap:16px">
+      <div class="member-card">
+        <div class="member-avatar">龙</div>
+        <div class="member-name">Sultan Zaky</div>
+        <div class="member-role">DRACIN · Member</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">金</div>
+        <div class="member-name">M. Amin Syahrullah</div>
+        <div class="member-role">DRACIN · Member</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">凤</div>
+        <div class="member-name">Inggrid Faniandarisma Qoriani</div>
+        <div class="member-role">DRACIN · Member</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">玉</div>
+        <div class="member-name">Zyva Putri Rahmawati</div>
+        <div class="member-role">DRACIN · Member</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">莲</div>
+        <div class="member-name">Ni Kadek Purnama Candra Dewi</div>
+        <div class="member-role">DRACIN · Member</div>
+      </div>
+      <div class="member-card">
+        <div class="member-avatar">星</div>
+        <div class="member-name">Jurika Kartika</div>
+        <div class="member-role">DRACIN · Member</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ===== FOOTER ===== -->
+<footer>
+  <!-- Ornamental top -->
+  <div style="text-align:center;margin-bottom:24px;opacity:0.3">
+    <svg viewBox="0 0 400 30" style="width:100%;max-width:400px" fill="none">
+      <path d="M0 15 L160 15 M240 15 L400 15" stroke="#D4AF37" stroke-width="1"/>
+      <circle cx="200" cy="15" r="12" stroke="#D4AF37" stroke-width="1"/>
+      <text x="200" y="19" text-anchor="middle" font-size="10" fill="#D4AF37">🐉</text>
+    </svg>
+  </div>
+
+  <div class="footer-logo">BIOLOGY X-F</div>
+  <div class="footer-sub">KELOMPOK DRACIN</div>
+
+  <div style="margin:16px 0;opacity:0.3;font-size:1.5rem;letter-spacing:8px;color:var(--gold)">✦ ✦ ✦</div>
+
+  <div class="footer-credits">
+    Materi: Polusi Udara · Mata Pelajaran Biologi SMA<br>
+    Dibuat dengan semangat belajar oleh Kelompok DRACIN<br>
+    <span style="color:rgba(212,175,55,0.4);font-size:0.7rem;margin-top:8px;display:block">生命不息，学习不止 · Selagi ada kehidupan, belajar tidak berhenti</span>
+  </div>
+</footer>
+
+<!-- ===== VIDEO MODAL ===== -->
+<div id="videoModal" style="display:none;position:fixed;inset:0;z-index:9999;background:rgba(0,0,0,0.92);align-items:center;justify-content:center;backdrop-filter:blur(8px);">
+  <div style="position:relative;width:90%;max-width:720px;background:#0D0000;border:1.5px solid var(--gold);border-radius:16px;overflow:hidden;box-shadow:0 0 60px rgba(192,57,43,0.4),0 0 120px rgba(212,175,55,0.15);">
+    <!-- Header -->
+    <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-bottom:1px solid rgba(212,175,55,0.2);background:rgba(212,175,55,0.05);">
+      <div style="display:flex;align-items:center;gap:10px;">
+        <span style="font-size:1.1rem;">🎬</span>
+        <span style="font-family:'Montserrat',sans-serif;font-weight:700;font-size:0.85rem;color:var(--gold);letter-spacing:1px;">SHORT VIDEO · POLUSI UDARA</span>
+      </div>
+      <button onclick="closeVideoModal()" style="background:rgba(192,57,43,0.2);border:1px solid rgba(192,57,43,0.5);color:var(--gold);width:32px;height:32px;border-radius:50%;cursor:pointer;font-size:1rem;display:flex;align-items:center;justify-content:center;transition:all 0.2s;" onmouseover="this.style.background='rgba(192,57,43,0.5)'" onmouseout="this.style.background='rgba(192,57,43,0.2)'">✕</button>
+    </div>
+    <!-- Video -->
+    <div style="position:relative;padding-bottom:56.25%;background:#000;">
+      <iframe id="videoFrame"
+        src=""
+        style="position:absolute;inset:0;width:100%;height:100%;border:none;"
+        allow="autoplay; fullscreen"
+        allowfullscreen>
+      </iframe>
+    </div>
+    <!-- Footer -->
+    <div style="padding:12px 20px;text-align:center;border-top:1px solid rgba(212,175,55,0.1);">
+      <span style="font-size:0.72rem;color:rgba(255,248,231,0.4);letter-spacing:2px;font-family:'Montserrat',sans-serif;">KELOMPOK DRACIN · BIOLOGY X-F</span>
+    </div>
+  </div>
+</div>
+
+<script>
+// ===== NAV SCROLL =====
+const nav = document.getElementById('floating-nav');
+window.addEventListener('scroll', () => {
+  if (window.scrollY > window.innerHeight * 0.5) {
+    nav.classList.add('visible');
+  } else {
+    nav.classList.remove('visible');
+  }
+});
+
+function scrollTo(id) {
+  document.querySelector(id).scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+
+// ===== HERO PARTICLES =====
+function createParticles() {
+  const container = document.getElementById('heroParticles');
+  const colors = ['#D4AF37','#FFD700','#C0392B','#FF8C00','#FFF','#FF6B35'];
+  for (let i = 0; i < 40; i++) {
+    const p = document.createElement('div');
+    p.className = 'particle';
+    const size = Math.random() * 4 + 2;
+    const left = Math.random() * 100;
+    const delay = Math.random() * 8;
+    const duration = Math.random() * 6 + 6;
+    const drift = (Math.random() - 0.5) * 200;
+    p.style.cssText = `
+      width:${size}px;height:${size}px;
+      left:${left}%;bottom:0;
+      background:${colors[Math.floor(Math.random()*colors.length)]};
+      --drift:${drift};
+      animation-delay:${delay}s;
+      animation-duration:${duration}s;
+    `;
+    container.appendChild(p);
+  }
+}
+createParticles();
+
+// ===== SCROLL REVEAL =====
+const observer = new IntersectionObserver((entries) => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      e.target.classList.add('visible');
+    }
+  });
+}, { threshold: 0.1, rootMargin: '0px 0px -50px 0px' });
+
+document.querySelectorAll('.reveal').forEach(el => observer.observe(el));
+
+// ===== QUIZ LOGIC =====
+const answers = {
+  1: 'B', 2: 'B', 3: 'B', 4: 'C', 5: 'B',
+  6: 'B', 7: 'C', 8: 'B', 9: 'B', 10: 'A'
+};
+
+const explanations = {
+  1: 'Polutan sekunder terbentuk dari reaksi kimia/fotokimia di atmosfer, contohnya ozon troposfer dari reaksi NOₓ + VOC + sinar UV.',
+  2: 'PM2.5 berukuran sangat kecil (≤2,5 mikrometer) sehingga bisa menembus alveolus dan masuk ke aliran darah, menyebabkan kerusakan sistemik.',
+  3: 'SO₂ membentuk H₂SO₄ (asam sulfat) dan NOₓ membentuk HNO₃ (asam nitrat) saat bereaksi dengan uap air — keduanya penyebab hujan asam.',
+  4: 'CO berikatan dengan hemoglobin (COHb) 200-250x lebih kuat dari O₂, menghalangi pengangkutan oksigen ke jaringan tubuh (hipoksia).',
+  5: 'Smog fotokimia terbentuk dari reaksi NOₓ dan VOC di bawah sinar UV matahari, menghasilkan ozon troposfer, PAN, dan aerosol berbahaya.',
+  6: 'Karhutla 2015 adalah bencana asap terparah Indonesia: PM2.5 mencapai 2000+ μg/m³, 500.000+ orang ISPA, kerugian Rp 221 triliun.',
+  7: 'Protokol Montreal (1987) melarang CFC dan senyawa penghancur ozon lainnya. Berkat ini lapisan ozon mulai pulih dan diprediksi sembuh sekitar 2066.',
+  8: 'N₂O (dinitrogen oksida) memiliki GWP (Global Warming Potential) 298 kali CO₂ dalam 100 tahun. Bersumber dari pupuk nitrogen dan pembakaran biomassa.',
+  9: 'Temperature inversion adalah kondisi meteorologis di mana lapisan udara panas berada di atas udara dingin, memerangkap polutan di dekat permukaan bumi.',
+  10: 'Menggunakan sepeda atau transportasi umum secara langsung mengurangi emisi kendaraan bermotor yang merupakan sumber dominan polutan di perkotaan.'
+};
+
+const selected = {};
+
+function selectOpt(el) {
+  const q = el.dataset.q;
+  document.querySelectorAll(`[data-q="${q}"]`).forEach(o => o.classList.remove('correct','wrong'));
+  el.style.borderColor = 'rgba(212,175,55,0.6)';
+  el.style.background = 'rgba(212,175,55,0.1)';
+  document.querySelectorAll(`[data-q="${q}"]`).forEach(o => {
+    o.style.borderColor = '';
+    o.style.background = '';
+  });
+  el.style.borderColor = 'rgba(212,175,55,0.7)';
+  el.style.background = 'rgba(212,175,55,0.12)';
+  selected[q] = el.dataset.v;
+}
+
+function checkQuiz() {
+  let score = 0;
+  for (let q = 1; q <= 10; q++) {
+    const correctAns = answers[q];
+    const userAns = selected[q];
+    const fb = document.getElementById('fb' + q);
+    document.querySelectorAll(`[data-q="${q}"]`).forEach(o => {
+      o.style.borderColor = '';
+      o.style.background = '';
+      if (o.dataset.v === correctAns) {
+        o.classList.add('correct');
+      } else if (o.dataset.v === userAns && userAns !== correctAns) {
+        o.classList.add('wrong');
+      }
+    });
+    if (userAns === correctAns) {
+      score++;
+      fb.className = 'quiz-feedback good show';
+      fb.textContent = '✓ Benar! ' + explanations[q];
+    } else {
+      fb.className = 'quiz-feedback bad show';
+      fb.textContent = '✗ Jawaban benar: ' + correctAns + '. ' + explanations[q];
+    }
+  }
+  const scoreBox = document.getElementById('scoreBox');
+  scoreBox.classList.add('show');
+  document.getElementById('scoreNum').textContent = score + '/10';
+  const msgs = ['Terus belajar ya! 📚', 'Ada kemajuan! Pelajari lagi! 💪', 'Cukup baik! Pertahankan! 👍', 'Bagus sekali! 🌟', 'SEMPURNA! Kamu ahli biologi! 🐉'];
+  const mi = score <= 3 ? 0 : score <= 5 ? 1 : score <= 7 ? 2 : score <= 9 ? 3 : 4;
+  document.getElementById('scoreMsg').textContent = msgs[mi];
+  scoreBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+}
+
+function resetQuiz() {
+  Object.keys(selected).forEach(k => delete selected[k]);
+  document.querySelectorAll('.quiz-opt').forEach(o => {
+    o.classList.remove('correct','wrong');
+    o.style.borderColor = '';
+    o.style.background = '';
+  });
+  document.querySelectorAll('.quiz-feedback').forEach(f => f.className = 'quiz-feedback');
+  document.getElementById('scoreBox').classList.remove('show');
+  document.getElementById('quiz').scrollIntoView({ behavior: 'smooth' });
+}
+
+// ===== STAGGERED REVEAL ANIMATION =====
+document.querySelectorAll('.reveal').forEach((el, i) => {
+  el.style.transitionDelay = (i % 5 * 0.08) + 's';
+});
+
+// ===== VIDEO MODAL =====
+const VIDEO_FILE_ID = '16h7sAvvRHh1Lk6viTsSE9-Ej5yrezbM1';
+
+function openVideoModal() {
+  const modal = document.getElementById('videoModal');
+  const frame = document.getElementById('videoFrame');
+  frame.src = `https://drive.google.com/file/d/${VIDEO_FILE_ID}/preview`;
+  modal.style.display = 'flex';
+  document.body.style.overflow = 'hidden';
+}
+
+function closeVideoModal() {
+  const modal = document.getElementById('videoModal');
+  const frame = document.getElementById('videoFrame');
+  frame.src = '';
+  modal.style.display = 'none';
+  document.body.style.overflow = '';
+}
+
+// Close modal on backdrop click
+document.getElementById('videoModal').addEventListener('click', function(e) {
+  if (e.target === this) closeVideoModal();
+});
+
+// Close modal on Escape key
+document.addEventListener('keydown', function(e) {
+  if (e.key === 'Escape') closeVideoModal();
+});
+</script>
+</body>
+</html>
